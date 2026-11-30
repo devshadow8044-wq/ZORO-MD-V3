@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/code",   "destination": "http://145.239.65.118:20010/code" },
+    { "source": "/api/active", "destination": "http://145.239.65.118:20010/active" },
+    { "source": "/api/ping",   "destination": "http://145.239.65.118:20010/ping" },
+    { "source": "/api/events", "destination": "http://145.239.65.118:20010/events" }
+  ]
+}
