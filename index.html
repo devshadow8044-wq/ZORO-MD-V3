@@ -727,20 +727,6 @@ footer {
     </div>
 
 
-    <div class="live-panel" id="botLink">
-      <div class="panel-header">
-        <span class="panel-title"><i class="fas fa-link"></i> BOT ↔ SITE</span>
-        <span class="live-tag" id="linkTag">...</span>
-      </div>
-      <div class="session-list" id="eventList" style="flex-direction:column;align-items:stretch;gap:6px;max-height:180px;overflow:auto;">
-        <span class="empty-sessions">⏳ en attente des événements du bot...</span>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <input id="siteMsg" maxlength="300" placeholder="Écris un message au bot..." style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border-glow);background:var(--bg-dark);color:var(--text-bright);">
-        <button id="siteMsgBtn" class="copy-glow"><i class="fas fa-paper-plane"></i> ENVOYER</button>
-      </div>
-      <div class="hint-text" id="siteMsgReply" style="margin-top:8px;"></div>
-    </div>
 
     <div class="support-area">
       <div class="section-title"><i class="fas fa-code-branch"></i> ECOSYSTEM & SUPPORT</div>
@@ -876,7 +862,6 @@ function showWait(msg) {
 
 // Base de l'API du bot : '' si la page est servie par le bot, '/api' si elle est sur Vercel (proxy vers le panel)
 const API = (window.API_BASE !== undefined) ? window.API_BASE : (location.hostname.endsWith('vercel.app') ? '/api' : '');
-const CAN_SEND = API === '/api';
 
 // fetch active sessions from backend
 async function fetchActiveSessions() {
@@ -929,6 +914,15 @@ generateBtn.addEventListener('click', async () => {
     const numberDigits = cleanNum.replace('+', '');
     const response = await fetch(`${API}/code?number=${numberDigits}`);
     const data = await response.json();
+    if(data.status === 'already_connected') {
+      showError('✅ Ce numéro est déjà connecté au bot.');
+      showToast('Déjà connecté', false);
+      return;
+    }
+    if(data.status === 'connection_in_progress') {
+      showError('⏳ Connexion en cours, réessaie dans quelques secondes.');
+      return;
+    }
     if(data.code && data.code !== 'Service Unavailable') {
       codeDisplaySpan.innerText = data.code;
       codeBoxDiv.classList.remove('hidden');
@@ -971,45 +965,7 @@ document.getElementById('pairCodeDisplay').addEventListener('click', async () =>
 fetchActiveSessions();
 setInterval(fetchActiveSessions, 10000);
 
-// ===== Liaison bot <-> site =====
-function escHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-const EVENT_LABELS = {
-  'connected': '🟢 Bot connecté',
-  'disconnected': '🔴 Bot déconnecté',
-  'joined': '🔗 Auto-join effectué',
-  'site-message': '🌐 Message du site reçu'
-};
-async function pollEvents() {
-  const tag = document.getElementById('linkTag');
-  try {
-    const res = await fetch(`${API}/events?limit=15`);
-    const data = await res.json();
-    tag.innerText = `${data.bot || 'BOT'} · ONLINE`;
-    const list = document.getElementById('eventList');
-    const evs = (data.events || []).slice().reverse();
-    list.innerHTML = evs.length
-      ? evs.map(e => `<span class="session-chip" style="display:block;">${escHtml(EVENT_LABELS[e.type] || e.type)}${e.number ? ' · ' + escHtml(e.number) : ''}${e.text ? ' — ' + escHtml(e.text) : ''} <small style="opacity:.6">${new Date(e.time).toLocaleTimeString()}</small></span>`).join('')
-      : '<span class="empty-sessions">Aucun événement pour le moment</span>';
-  } catch (e) {
-    tag.innerText = 'OFFLINE';
-  }
-}
-document.getElementById('siteMsgBtn').addEventListener('click', async () => {
-  const input = document.getElementById('siteMsg');
-  const out = document.getElementById('siteMsgReply');
-  const text = input.value.trim();
-  if (!text) return;
-  if (!CAN_SEND) { out.innerText = 'ℹ️ L\'envoi de messages est disponible depuis la version Vercel du site.'; return; }
-  out.innerText = '⏳ envoi...';
-  try {
-    const r = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
-    const d = await r.json();
-    out.innerText = r.ok ? (d.reply || '✅ envoyé') : ('⚠️ ' + (d.error || 'échec'));
-    if (r.ok) { input.value = ''; pollEvents(); }
-  } catch (e) { out.innerText = '⚠️ bot injoignable'; }
-});
-pollEvents();
-setInterval(pollEvents, 5000);
+
 
 document.getElementById('hdrStatus').innerText = '⚡ SYNAPSE ONLINE';
 window.addEventListener('load', () => {
