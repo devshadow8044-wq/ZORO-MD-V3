@@ -1,6 +1,11 @@
 {
-  "version": 2,
-  "builds": [{ "src": "index.js", "use": "@vercel/node", "config": { "includeFiles": ["pair.html", "plugins/**", "lib/**", "data/**"] } }],
-  "routes": [{ "src": "/(.*)", "dest": "/index.js" }],
-  "functions": { "index.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "{plugins,lib,data}/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" }
+  ]
 }
