@@ -1,7 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/api/code",   "destination": "http://145.239.65.118:20010/code" },
-    { "source": "/api/active", "destination": "http://145.239.65.118:20010/active" },
-    { "source": "/api/ping",   "destination": "http://145.239.65.118:20010/ping" }
-  ]
+  "version": 2,
+  "builds": [{ "src": "index.js", "use": "@vercel/node", "config": { "includeFiles": ["pair.html", "plugins/**", "lib/**", "data/**"] } }],
+  "routes": [{ "src": "/(.*)", "dest": "/index.js" }],
+  "functions": { "index.js": { "maxDuration": 60 } }
 }
