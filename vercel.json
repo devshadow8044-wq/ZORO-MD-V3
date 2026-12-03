@@ -1,11 +1,5 @@
 {
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 60,
-      "includeFiles": "{plugins,lib,data}/**"
-    }
-  },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api" }
+    { "source": "/api/:path*", "destination": "http://145.239.65.118:20010/api/:path*" }
   ]
 }
