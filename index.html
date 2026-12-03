@@ -4,61 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MINI PAPINO MD | Pairing</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b12; --surface:#15151f; --border:#2a2a3a;
-    --text:#f2f2f7; --muted:#9a9ab0; --accent:#dc2644;
+    --bg:#08010a; --card:#13011f; --border:rgba(255,0,200,.4);
+    --pink:#ff2d9e; --cyan:#00f7ff; --purple:#b300ff;
+    --text:#ffe6ff; --muted:#a07f9e;
     color-scheme: dark;
   }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){
-      --bg:#f4f4f8; --surface:#ffffff; --border:#e1e1ec;
-      --text:#17171f; --muted:#5b5b70; --accent:#dc2644;
-    }
-  }
-  *{box-sizing:border-box;}
+  *{box-sizing:border-box;margin:0;padding:0;}
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,Segoe UI,Roboto,sans-serif;
-    min-height:100vh; padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
+    background:var(--bg); color:var(--text);
+    font-family:'Space Grotesk',-apple-system,Segoe UI,Roboto,sans-serif;
+    min-height:100vh; overflow-x:hidden;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
     display:flex; justify-content:center;
   }
-  .wrap{max-width:460px; width:100%; padding:32px 20px;}
-  .logo{text-align:center; margin-bottom:8px;}
-  .logo b{font-size:26px;} .logo span{color:var(--accent);}
-  .by{text-align:center; color:var(--muted); font-size:13px; margin-bottom:28px;}
-  .card{
-    background:var(--surface); border:1px solid var(--border); border-radius:16px;
-    padding:24px; text-align:center; margin-bottom:16px;
-  }
-  .tag{display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:var(--border); color:var(--muted);}
-  input{
-    width:100%; margin-top:18px; padding:13px; border-radius:12px; border:1px solid var(--border);
-    background:var(--bg); color:var(--text); font-size:16px; text-align:center; letter-spacing:1px;
-  }
-  input:focus{outline:2px solid var(--accent); outline-offset:1px;}
-  .code{
-    font-size:30px; font-weight:700; letter-spacing:3px; margin:18px 0;
-    color:var(--accent); word-break:break-all;
-  }
-  button{
-    width:100%; padding:13px; border:none; border-radius:12px; background:var(--accent);
-    color:#fff; font-size:15px; font-weight:600; cursor:pointer; margin-top:12px;
-  }
-  button:disabled{opacity:.6; cursor:default;}
-  .hint{color:var(--muted); font-size:13px; margin-top:12px; line-height:1.5;}
-  .links{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;}
-  .links a{
-    display:flex; align-items:center; justify-content:center; gap:6px;
-    background:var(--surface); border:1px solid var(--border); border-radius:12px;
-    padding:12px; color:var(--text); text-decoration:none; font-size:13px; font-weight:600;
-  }
+  .grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,45,158,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,247,255,.05) 1px,transparent 1px);
+    background-size:40px 40px; animation:gridMove 20s linear infinite;}
+  @keyframes gridMove{to{transform:translate(40px,40px);}}
+  .scan{position:fixed;top:0;left:0;width:100%;height:3px;z-index:50;pointer-events:none;opacity:.6;
+    background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);animation:scanX 5s ease-in-out infinite;}
+  @keyframes scanX{0%,100%{transform:translateX(-100%);}50%{transform:translateX(100%);}}
+  .corner{position:fixed;width:46px;height:46px;z-index:5;pointer-events:none;}
+  .tl{top:14px;left:14px;border-top:3px solid var(--pink);border-left:3px solid var(--pink);box-shadow:0 0 12px var(--pink);}
+  .tr{top:14px;right:14px;border-top:3px solid var(--cyan);border-right:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan);}
+  .bl{bottom:14px;left:14px;border-bottom:3px solid var(--cyan);border-left:3px solid var(--cyan);box-shadow:0 0 12px var(--cyan);}
+  .br{bottom:14px;right:14px;border-bottom:3px solid var(--pink);border-right:3px solid var(--pink);box-shadow:0 0 12px var(--pink);}
+  .wrap{position:relative;z-index:10;max-width:460px;width:100%;padding:44px 20px 32px;}
+  .logo{text-align:center;margin-bottom:8px;}
+  .logo b{font-family:'Orbitron',sans-serif;font-size:24px;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .by{text-align:center;color:var(--muted);font-size:13px;margin-bottom:26px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;margin-bottom:16px;
+    box-shadow:0 0 15px rgba(255,45,158,.3);}
+  .tag{display:inline-block;font-size:12px;padding:4px 12px;border-radius:999px;background:rgba(0,247,255,.1);color:var(--cyan);border:1px solid rgba(0,247,255,.4);}
+  input{width:100%;margin-top:18px;padding:13px;border-radius:12px;border:1px solid var(--border);
+    background:#0f0218;color:var(--text);font-size:16px;text-align:center;letter-spacing:1px;font-family:inherit;}
+  input::placeholder{color:var(--muted);}
+  input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 12px rgba(0,247,255,.4);}
+  .code{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:800;letter-spacing:3px;margin:18px 0;
+    color:var(--cyan);text-shadow:0 0 12px rgba(0,247,255,.7);word-break:break-all;}
+  button{width:100%;padding:13px;border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;
+    background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 0 15px rgba(255,45,158,.5);font-family:inherit;}
+  button:disabled{opacity:.6;cursor:default;}
+  .hint{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5;}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+  .links a{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);border:1px solid var(--border);
+    border-radius:12px;padding:12px;color:var(--text);text-decoration:none;font-size:13px;font-weight:600;}
+  .links a:hover{border-color:var(--cyan);box-shadow:0 0 10px rgba(0,247,255,.4);}
 </style>
 </head>
 <body>
+<div class="grid"></div><div class="scan"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <div class="wrap">
-  <div class="logo"><b>𝙼𝙸𝙽𝙸 𝙿𝙰𝙿𝙸𝙽𝙾 𝙼𝙳 <span>🌹</span></b></div>
+  <div class="logo"><b>𝙼𝙸𝙽𝙸 𝙿𝙰𝙿𝙸𝙽𝙾 𝙼𝙳</b> <span>🌹</span></div>
   <div class="by">𝚌𝚛éé 𝚙𝚊𝚛 𝙳𝙴𝚅 𝙿𝙰𝙿𝙸𝙽𝙾 🌹</div>
 
   <div class="card">
