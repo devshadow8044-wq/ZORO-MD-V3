@@ -100,7 +100,7 @@ async function watchConnection(number){
   clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
     try {
-      const r = await fetch('/status?number=' + encodeURIComponent(number));
+      const r = await fetch('/api/status?number=' + encodeURIComponent(number));
       const d = await r.json();
       if (d.isConnected) {
         clearInterval(pollTimer);
@@ -124,7 +124,7 @@ async function getCode(){
   setStatus('⏳ ' + mono('Préparation…'));
   codeBox.textContent = '— — — —';
   try {
-    const r = await fetch('/code?number=' + encodeURIComponent(number));
+    const r = await fetch('/api/code?number=' + encodeURIComponent(number));
     const d = await r.json();
     if (d.status === 'already_connected') {
       setStatus('🟢 ' + mono('Connecté'));
