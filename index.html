@@ -20,13 +20,13 @@
   body{
     margin:0; background:var(--bg); color:var(--text);
     font-family:-apple-system,Segoe UI,Roboto,sans-serif;
-    min-height:100vh; padding-top:env(safe-area-inset-top,0px);
+    min-height:100%; padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
     display:flex; justify-content:center;
   }
   .wrap{max-width:460px; width:100%; padding:32px 20px;}
   .logo{text-align:center; margin-bottom:8px;}
-  .logo b{font-size:26px;} .logo span{color:var(--accent);}
+  .logo b{font-size:28px;} .logo span{color:var(--accent);}
   .by{text-align:center; color:var(--muted); font-size:13px; margin-bottom:28px;}
   .card{
     background:var(--surface); border:1px solid var(--border); border-radius:16px;
@@ -35,18 +35,17 @@
   .tag{display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:var(--border); color:var(--muted);}
   input{
     width:100%; margin-top:18px; padding:13px; border-radius:12px; border:1px solid var(--border);
-    background:var(--bg); color:var(--text); font-size:16px; text-align:center; letter-spacing:1px;
+    background:var(--bg); color:var(--text); font-size:16px; text-align:center;
   }
-  input:focus{outline:2px solid var(--accent); outline-offset:1px;}
   .code{
     font-size:30px; font-weight:700; letter-spacing:3px; margin:18px 0;
-    color:var(--accent); word-break:break-all;
+    color:var(--accent);
   }
   button{
     width:100%; padding:13px; border:none; border-radius:12px; background:var(--accent);
-    color:#fff; font-size:15px; font-weight:600; cursor:pointer; margin-top:12px;
+    color:#fff; font-size:15px; font-weight:600; cursor:pointer;
   }
-  button:disabled{opacity:.6; cursor:default;}
+  button:disabled{opacity:.6;}
   .hint{color:var(--muted); font-size:13px; margin-top:12px; line-height:1.5;}
   .links{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;}
   .links a{
@@ -58,35 +57,29 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="logo"><b>𝙼𝙸𝙽𝙸 𝙿𝙰𝙿𝙸𝙽𝙾 𝙼𝙳 <span>🌹</span></b></div>
-  <div class="by">𝚌𝚛éé 𝚙𝚊𝚛 𝙳𝙴𝚅 𝙿𝙰𝙿𝙸𝙽𝙾 🌹</div>
+  <div class="logo"><b>MINI PAPINO <span>MD</span></b></div>
+  <div class="by">créé par DEV PAPINO 🌹</div>
 
   <div class="card">
-    <span class="tag" id="statusTag">𝙿𝚛ê𝚝</span>
-    <input id="numberInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="221XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif">
+    <span class="tag" id="statusTag">…</span>
+    <input id="numberInput" type="tel" inputmode="numeric" placeholder="221XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif">
     <div class="code" id="codeBox">— — — —</div>
-    <button id="getCodeBtn">𝙾𝚋𝚝𝚎𝚗𝚒𝚛 𝚕𝚎 𝚌𝚘𝚍𝚎</button>
+    <button id="getCodeBtn">Obtenir le code</button>
     <div class="hint" id="hint">
-      𝙴𝚗𝚝𝚛𝚎 𝚝𝚘𝚗 𝚗𝚞𝚖é𝚛𝚘 𝚊𝚟𝚎𝚌 𝚕'𝚒𝚗𝚍𝚒𝚌𝚊𝚝𝚒𝚏, 𝚜𝚊𝚗𝚜 + 𝚗𝚒 𝚎𝚜𝚙𝚊𝚌𝚎𝚜. 𝙿𝚞𝚒𝚜 𝚘𝚞𝚟𝚛𝚎 𝚆𝚑𝚊𝚝𝚜𝙰𝚙𝚙 → 𝙿𝚊𝚛𝚊𝚖è𝚝𝚛𝚎𝚜 → 𝙰𝚙𝚙𝚊𝚛𝚎𝚒𝚕𝚜 𝚌𝚘𝚗𝚗𝚎𝚌𝚝é𝚜 → 𝙲𝚘𝚗𝚗𝚎𝚌𝚝𝚎𝚛 𝚞𝚗 𝚊𝚙𝚙𝚊𝚛𝚎𝚒𝚕 → « 𝙲𝚘𝚗𝚗𝚎𝚌𝚝𝚎𝚛 𝚊𝚟𝚎𝚌 𝚞𝚗 𝚗𝚞𝚖é𝚛𝚘 𝚍𝚎 𝚝é𝚕é𝚙𝚑𝚘𝚗𝚎 », 𝚎𝚝 𝚎𝚗𝚝𝚛𝚎 𝚌𝚎 𝚌𝚘𝚍𝚎.
+      Ouvre WhatsApp → Paramètres → Appareils connectés → Connecter un appareil →
+      « Connecter avec un numéro de téléphone », puis entre ce code.
     </div>
   </div>
 
   <div class="links">
-    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">💬 𝙶𝚛𝚘𝚞𝚙𝚎 𝚆𝚑𝚊𝚝𝚜𝙰𝚙𝚙</a>
-    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">📡 𝙲𝚑𝚊î𝚗𝚎 𝚆𝚑𝚊𝚝𝚜𝙰𝚙𝚙</a>
-    <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">📢 𝚃𝚎𝚕𝚎𝚐𝚛𝚊𝚖 𝟷</a>
-    <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">📢 𝚃𝚎𝚕𝚎𝚐𝚛𝚊𝚖 𝟸</a>
+    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank">💬 Groupe WhatsApp</a>
+    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank">📡 Chaîne WhatsApp</a>
+    <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank">📢 Telegram 1</a>
+    <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank">📢 Telegram 2</a>
   </div>
 </div>
 
 <script>
-const U=0x1D670,L=0x1D68A,D=0x1D7F6;
-function mono(s){let o='';for(const ch of String(s)){const c=ch.codePointAt(0);
-  if(c>=65&&c<=90)o+=String.fromCodePoint(U+c-65);
-  else if(c>=97&&c<=122)o+=String.fromCodePoint(L+c-97);
-  else if(c>=48&&c<=57)o+=String.fromCodePoint(D+c-48);
-  else o+=ch;}return o;}
-
 const statusTag = document.getElementById('statusTag');
 const codeBox = document.getElementById('codeBox');
 const hint = document.getElementById('hint');
@@ -94,61 +87,55 @@ const btn = document.getElementById('getCodeBtn');
 const input = document.getElementById('numberInput');
 let pollTimer = null;
 
-function setStatus(t){ statusTag.textContent = t; }
-
-async function watchConnection(number){
+async function watch(number){
   clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
-    try {
-      const r = await fetch('/status?number=' + encodeURIComponent(number));
+    try{
+      const r = await fetch('/api/status?number=' + encodeURIComponent(number));
       const d = await r.json();
       if (d.isConnected) {
         clearInterval(pollTimer);
-        setStatus('🟢 ' + mono('Connecté'));
+        statusTag.textContent = '🟢 Connecté';
         codeBox.textContent = '✓';
-        hint.textContent = mono('Le bot MINI PAPINO MD est connecté.');
-        btn.disabled = false;
+        hint.textContent = 'Le bot MINI PAPINO MD est déjà connecté.';
       }
-    } catch(e) {}
-  }, 5000);
+    } catch(e){}
+  }, 6000);
 }
 
-async function getCode(){
+async function refresh(){
   const number = input.value.replace(/[^0-9]/g, '');
   if (number.length < 8 || number.length > 15) {
-    setStatus('⚠️ ' + mono('Numéro invalide'));
-    hint.textContent = mono('Exemple : 221755545742 (indicatif + numéro, sans + ni espaces).');
+    statusTag.textContent = '⚠️ Numéro invalide';
+    hint.textContent = 'Entre ton numéro avec l’indicatif, sans + ni espaces (ex : 221755545742).';
     return;
   }
   btn.disabled = true;
-  setStatus('⏳ ' + mono('Préparation…'));
-  codeBox.textContent = '— — — —';
-  try {
-    const r = await fetch('/code?number=' + encodeURIComponent(number));
+  statusTag.textContent = '⏳ Préparation…';
+  try{
+    const r = await fetch('/api/code?number=' + encodeURIComponent(number));
     const d = await r.json();
     if (d.status === 'already_connected') {
-      setStatus('🟢 ' + mono('Connecté'));
+      statusTag.textContent = '🟢 Connecté';
       codeBox.textContent = '✓';
-      hint.textContent = mono('Le bot MINI PAPINO MD est déjà connecté.');
+      hint.textContent = 'Le bot MINI PAPINO MD est déjà connecté.';
     } else if (d.code) {
-      setStatus('🟡 ' + mono('En attente de connexion'));
+      statusTag.textContent = '🟡 En attente de connexion';
       codeBox.textContent = d.code;
-      hint.textContent = mono('Entre ce code dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone.');
-      watchConnection(number);
-      btn.disabled = false;
-      return;
+      watch(number);
     } else {
-      setStatus('🔴 ' + mono('Erreur'));
-      hint.textContent = d.message || d.error || mono('Réessaie dans un instant.');
+      statusTag.textContent = '⏳ Préparation…';
+      codeBox.textContent = '— — — —';
+      if (d.message || d.error) hint.textContent = d.message || d.error;
     }
-  } catch(e) {
-    setStatus('🔴 ' + mono('Hors ligne'));
-    hint.textContent = mono('Impossible de joindre le serveur.');
+  } catch(e){
+    statusTag.textContent = '🔴 Hors ligne';
   }
   btn.disabled = false;
 }
-btn.addEventListener('click', getCode);
-input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
+btn.addEventListener('click', refresh);
+input.addEventListener('keydown', e => { if (e.key === 'Enter') refresh(); });
+statusTag.textContent = 'Prêt';
 </script>
 </body>
 </html>
