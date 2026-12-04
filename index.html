@@ -86,7 +86,7 @@
   #roseSvg .dot{fill:#ffb3cd;opacity:0;animation:twinkle 2.6s ease-in-out var(--t,0s) infinite;}
   @keyframes draw{to{stroke-dashoffset:0;}}
   @keyframes twinkle{0%,100%{opacity:0;}50%{opacity:.9;}}
-  #introTitle{margin-top:34px;min-height:40px;font:italic 800 26px/1.2 'Playfair Display',serif;letter-spacing:5px;text-align:center;
+  #introTitle{margin-top:34px;min-height:40px;font:italic 800 25px/1.2 'Playfair Display',serif;letter-spacing:4px;text-align:center;
     background:linear-gradient(90deg,#fff,#ffd6e4 45%,#ff7aa8);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 0 12px rgba(255,77,136,.5));}
   #introTitle .caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-3px;background:#ff7aa8;animation:blink .8s steps(1) infinite;-webkit-text-fill-color:initial;}
@@ -152,7 +152,7 @@
 </div>
 
 <script>
-// Intro : à chaque entrée sur le site, la rose se dessine, « BOT MINI PAPINO » s'écrit, puis le pairing s'affiche
+// Intro : à chaque entrée sur le site, la rose se dessine, « MINI PAPINO MD » s'écrit, puis le pairing s'affiche
 (function(){
   var intro=document.getElementById('intro'), g=document.getElementById('roseLines');
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -161,28 +161,29 @@
     var p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('pathLength','1');
     p.setAttribute('class','ln '+(cls||'')); p.style.setProperty('--t',(delay*K)+'s'); p.style.setProperty('--d',(dur*K)+'s'); g.appendChild(p);
   }
-  // pétales : n lobes arrondis, creux pointus entre eux, léger tremblé « dessiné à la main »
-  function layer(n,R,rot,wob){
-    var d='',N=360;
-    for(var i=0;i<=N;i++){
-      var t=i/N*Math.PI*2, r=R*(0.58+0.42*Math.abs(Math.cos(n*t/2)))*(1+wob*Math.sin(7*t+rot));
-      var x=r*Math.cos(t+rot), y=r*Math.sin(t+rot);
-      d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
-    }
-    return d+'Z';
-  }
-  function spiral(a,b,turns){
-    var d='',N=220;
-    for(var i=0;i<=N;i++){ var t=i/N*turns*Math.PI*2, r=a+b*t; d+=(i?'L':'M')+(r*Math.cos(t)).toFixed(2)+' '+(r*Math.sin(t)).toFixed(2); }
+  // spirale (cœur de la rose)
+  function spiral(cx,cy,a,bb,turns){
+    var d='',N=200;
+    for(var i=0;i<=N;i++){ var t=i/N*turns*Math.PI*2, r=a+bb*t; d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(2)+' '+(cy+r*Math.sin(t)).toFixed(2); }
     return d;
   }
-  var ring='M0 -104A104 104 0 1 1 -0.01 -104';
-  add(ring,0,1.6,'ring');
-  add(layer(5,88,-Math.PI/2,0.018),0.3,1.5);
-  add(layer(5,70,-Math.PI/2+Math.PI/5,0.02),1.2,1.4);
-  add(layer(4,52,-Math.PI/2+0.35,0.025),2.0,1.2);
-  add(layer(4,36,-Math.PI/2,0.03),2.6,1.0);
-  add(spiral(2.5,1.0,2.6),3.0,0.9);
+  g.setAttribute('transform','translate(0,-12)');
+  // cercle, puis tige et feuilles, puis la fleur (silhouette, pétales, cœur en spirale)
+  add('M0 -108A104 104 0 1 1 -0.01 -108',0,1.6,'ring');
+  add('M0 16C-5 40 5 64 0 94',0.2,1.0);                                                    // tige
+  add('M-1 58C-22 42 -44 46 -50 62C-32 70 -12 68 -1 58Z',0.9,0.8);                         // feuille gauche
+  add('M-1 58C-18 56 -32 58 -42 62',1.4,0.4);
+  add('M1 72C20 58 38 62 44 76C28 82 12 80 1 72Z',1.2,0.8);                                // feuille droite
+  add('M1 72C16 70 30 72 38 76',1.7,0.4);
+  add('M-46 -30C-52 -58 -26 -76 0 -70C26 -76 52 -58 46 -30C44 -6 22 10 0 12C-22 10 -44 -6 -46 -30Z',1.4,1.6); // silhouette
+  add('M-18 10C-26 22 -14 24 0 16C14 24 26 22 18 10',2.4,0.7);                              // sépales
+  add('M-46 -30C-40 -8 -18 4 2 -6',2.5,0.9);                                               // pétale avant gauche
+  add('M46 -30C40 -8 18 4 -2 -6',2.7,0.9);                                                 // pétale avant droit
+  add('M-34 -50C-28 -30 -8 -26 6 -38C14 -48 8 -60 -4 -60',3.0,1.0);                        // pétale moyen gauche
+  add('M34 -48C30 -28 14 -22 2 -30',3.3,0.8);                                              // pétale moyen droit
+  add('M-18 -58C-10 -68 10 -68 18 -58',3.6,0.6);
+  add('M-22 -44C-12 -34 12 -34 22 -44',3.8,0.6);
+  add(spiral(0,-46,1.2,0.95,2.3),3.9,0.9);                                                 // cœur
   // étincelles
   for(var i=0;i<9;i++){
     var a=Math.random()*Math.PI*2, r=30+Math.random()*70, c=document.createElementNS(NS,'circle');
@@ -190,8 +191,8 @@
     c.setAttribute('r',(0.6+Math.random()*0.9).toFixed(1)); c.style.setProperty('--t',(1+Math.random()*3)+'s'); g.appendChild(c);
   }
   // titre écrit lettre par lettre
-  var word='BOT MINI PAPINO', typed=document.getElementById('typed'), idx=0;
-  var startType=3300*K, step=95*K, totalMs=startType+word.length*step+900*K;
+  var word='MINI PAPINO MD', typed=document.getElementById('typed'), idx=0;
+  var startType=4100*K, step=95*K, totalMs=startType+word.length*step+900*K;
   setTimeout(function tick(){ if(done) return; typed.textContent=word.slice(0,++idx); if(idx<word.length) setTimeout(tick,step); }, startType);
   // barre de progression + fin
   var fill=document.getElementById('introFill'), t0=Date.now(), done=false;
