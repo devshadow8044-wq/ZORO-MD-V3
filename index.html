@@ -70,8 +70,6 @@
   button:active{transform:scale(.98);}
   button:disabled{opacity:.6;cursor:default;}
   button.ghost{background:transparent;border:1px solid var(--border);box-shadow:none;margin-top:10px;padding:11px;font-size:13px;color:var(--gold);}
-  .count{margin-top:12px;font-size:13px;color:var(--gold);letter-spacing:.3px;}
-  .count b{font-size:16px;color:#fff;}
   .hidden{display:none;}
   .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -94,7 +92,6 @@
 
   <div class="card">
     <span class="tag" id="statusTag">Prêt</span>
-    <div class="count" id="sessionsBox">👥 <b id="sessionsCount">0</b> sessions connectées</div>
     <input id="numberInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="221XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif">
     <div class="code" id="codeBox">— — — —</div>
     <button id="getCodeBtn">Obtenir le code</button>
@@ -122,18 +119,6 @@ const btn = document.getElementById('getCodeBtn');
 const copyBtn = document.getElementById('copyBtn');
 const input = document.getElementById('numberInput');
 let pollTimer = null, lastCode = '';
-const sessionsCount = document.getElementById('sessionsCount');
-
-// Nombre de sessions : ne baisse jamais (un utilisateur déconnecté reste compté « connecté »)
-async function loadSessions(){
-  try{
-    const r = await fetch('/api/sessions');
-    const d = await r.json();
-    if (typeof d.count === 'number') sessionsCount.textContent = d.count;
-  } catch(e){}
-}
-loadSessions();
-setInterval(loadSessions, 15000);
 
 function watch(number){
   clearInterval(pollTimer);
@@ -143,11 +128,10 @@ function watch(number){
       const d = await r.json();
       if (d.isConnected) {
         clearInterval(pollTimer);
-        statusTag.textContent = '🟢 Connecté' + (d.sessionNumber ? ' · session #' + d.sessionNumber : '');
+        statusTag.textContent = '🟢 Bot connecté';
         codeBox.textContent = '✓';
         copyBtn.classList.add('hidden');
         hint.textContent = 'MINI PAPINO MD est connecté. Envoie .menu sur WhatsApp.';
-        loadSessions();
       }
     } catch(e){}
   }, 5000);
@@ -167,9 +151,9 @@ async function getCode(){
     const r = await fetch('/api/code?number=' + encodeURIComponent(number));
     const d = await r.json();
     if (d.status === 'already_connected') {
-      statusTag.textContent = '🟢 Connecté';
+      statusTag.textContent = '🟢 Bot connecté';
       codeBox.textContent = '✓';
-      hint.textContent = 'Ce numéro est déjà connecté à MINI PAPINO MD.';
+      hint.textContent = 'MINI PAPINO MD est déjà connecté.';
     } else if (d.code) {
       lastCode = d.code;
       statusTag.textContent = '🌹 En attente de connexion';
@@ -188,11 +172,7 @@ async function getCode(){
   btn.disabled = false;
 }
 copyBtn.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(lastCode); copyBtn.textContent = 'Code copié ✓';
-    statusTag.textContent = '⏳ En attente de ta connexion…';
-    hint.textContent = 'Code copié. Colle-le dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone. Le site passera en « connecté » quand ce sera fait.';
-  }
+  try { await navigator.clipboard.writeText(lastCode); copyBtn.textContent = 'Code copié ✓'; }
   catch(e) { copyBtn.textContent = 'Copie impossible'; }
   setTimeout(() => copyBtn.textContent = 'Copier le code', 1800);
 });
