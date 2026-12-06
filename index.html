@@ -82,9 +82,136 @@
   }
   .links a:hover{transform:translateY(-2px);border-color:var(--rose);}
   .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;}
+
+  /* ───────── INTRO : la rose se dessine, puis le nom s'écrit ───────── */
+  body.intro{overflow:hidden;}
+  .splash{
+    position:fixed;inset:0;z-index:100;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+    background:radial-gradient(900px 620px at 50% 38%, #3b0b25 0%, #1d0512 52%, #0d0208 100%);
+    transition:opacity .75s ease, transform .75s ease, visibility 0s linear .75s;
+  }
+  .splash.leave{opacity:0;transform:scale(1.045);visibility:hidden;pointer-events:none;}
+  .splash:focus-visible{outline:2px solid var(--rose2);outline-offset:-6px;}
+
+  .emblem{position:relative;width:min(74vw,330px);aspect-ratio:240/260;}
+  .emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .glow{
+    position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,77,136,.55) 0%,rgba(255,77,136,.16) 42%,transparent 70%);
+    opacity:0;filter:blur(6px);
+  }
+  .ring{fill:none;stroke:rgba(255,122,168,.30);stroke-width:.7;}
+  .ln{
+    fill:none;stroke:url(#roseLine);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1;stroke-dashoffset:1;
+  }
+  .ln.thin{stroke-width:1.2;}
+  .ln.leaf{stroke:url(#leafLine);}
+  .tint{fill:url(#roseTint);opacity:0;stroke:none;}
+  .leaftint{fill:rgba(255,122,168,.07);opacity:0;stroke:none;}
+
+  .title{width:min(90vw,390px);margin-top:clamp(10px,3vh,26px);overflow:visible;}
+  .title text{
+    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;font-size:35px;
+    fill:transparent;stroke:#ffc2d6;stroke-width:.9;stroke-linejoin:round;
+    stroke-dasharray:900;stroke-dashoffset:900;
+  }
+  .by-intro{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.4px;opacity:0;}
+  .by-intro b{color:var(--gold);font-weight:600;}
+
+  .skip{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom,0px));text-align:center;}
+  .skip .bar{display:block;width:min(74vw,350px);height:2px;margin:0 auto 14px;background:rgba(255,122,168,.16);overflow:hidden;border-radius:2px;}
+  .skip .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--rose2));transform:scaleX(0);transform-origin:left;}
+  .skip span{font-size:13px;color:rgba(233,169,192,.7);letter-spacing:.5px;}
+
+  /* chorégraphie : tout démarre quand .go est posé (polices chargées) */
+  .go .ring{animation:ringIn 2.2s ease-out both;}
+  @keyframes ringIn{from{stroke-dasharray:760;stroke-dashoffset:760;}to{stroke-dasharray:760;stroke-dashoffset:0;}}
+  .go .ln{animation:draw var(--t,1.1s) cubic-bezier(.55,.1,.3,1) var(--d,0s) forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .go .tint,.go .leaftint{animation:fadeTo .9s ease 3.3s forwards;}
+  @keyframes fadeTo{to{opacity:1;}}
+  .go .glow{animation:glowIn 2.4s ease 3s forwards;}
+  @keyframes glowIn{to{opacity:.9;}}
+  .go .title text{animation:write 2.6s cubic-bezier(.5,.05,.3,1) 3.7s forwards, fillIn .9s ease 6.0s forwards;}
+  @keyframes write{to{stroke-dashoffset:0;}}
+  @keyframes fillIn{to{fill:#ffe3ec;stroke:#ff9fbf;}}
+  .go .by-intro{animation:fadeTo .8s ease 6.5s forwards;}
+  .go .skip .bar i{animation:fillBar 8s linear forwards;}
+  @keyframes fillBar{to{transform:scaleX(1);}}
+  .go .skip span{animation:breathe 2.6s ease-in-out infinite;}
+  @keyframes breathe{50%{opacity:.45;}}
+
+  .wrap{transition:opacity .7s ease .15s, transform .7s ease .15s;}
+  body.intro .wrap{opacity:0;transform:translateY(14px);}
+
+  @media (prefers-reduced-motion:reduce){
+    .splash *{animation-duration:.01s !important;animation-delay:0s !important;}
+    .splash,.wrap{transition-duration:.01s !important;transition-delay:0s !important;}
+  }
 </style>
 </head>
 <body>
+
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Touche l’écran pour entrer dans MINI PAPINO MD">
+  <div class="emblem" aria-hidden="true">
+    <div class="glow"></div>
+    <svg viewBox="0 0 240 260">
+      <defs>
+        <linearGradient id="roseLine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd6e4"/><stop offset=".55" stop-color="#ff7aa8"/><stop offset="1" stop-color="#ff4d88"/>
+        </linearGradient>
+        <linearGradient id="leafLine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffb3cb"/><stop offset="1" stop-color="#c2185b"/>
+        </linearGradient>
+        <radialGradient id="roseTint" cx=".5" cy=".4" r=".7">
+          <stop offset="0" stop-color="#ff4d88" stop-opacity=".42"/><stop offset="1" stop-color="#c2185b" stop-opacity=".10"/>
+        </radialGradient>
+      </defs>
+      <circle class="ring" cx="120" cy="130" r="116"/>
+
+      <!-- remplissage doux, apparaît quand le dessin est fini -->
+      <path class="tint" d="M78 80C64 62 72 44 94 42c10-1 20 3 26 9 6-6 16-10 26-9 22 2 30 20 16 38 2 32-18 54-42 56-24-2-44-24-42-56z"/>
+      <path class="leaftint" d="M121 196c25-20 51-12 57 6-22 12-46 8-57-6z"/>
+      <path class="leaftint" d="M120 228c-24-18-50-10-56 8 22 10 46 6 56-8z"/>
+
+      <!-- tige + épines -->
+      <path class="ln" pathLength="1" style="--d:2.1s;--t:1.2s" d="M120 134C118 164 125 196 121 242"/>
+      <!-- feuilles -->
+      <path class="ln leaf" pathLength="1" style="--d:2.5s;--t:1s" d="M121 196c25-20 51-12 57 6-22 12-46 8-57-6z"/>
+      <path class="ln leaf thin" pathLength="1" style="--d:3.1s;--t:.6s" d="M121 196c20-2 38 0 53 6"/>
+      <path class="ln leaf" pathLength="1" style="--d:2.8s;--t:1s" d="M120 228c-24-18-50-10-56 8 22 10 46 6 56-8z"/>
+      <path class="ln leaf thin" pathLength="1" style="--d:3.3s;--t:.6s" d="M120 228c-18-3-36-2-50 4"/>
+      <!-- sépales sous la fleur -->
+      <path class="ln thin" pathLength="1" style="--d:1.9s;--t:.7s" d="M103 128c-12 8-17 19-12 28"/>
+      <path class="ln thin" pathLength="1" style="--d:2.0s;--t:.7s" d="M137 128c12 8 17 19 12 28"/>
+      <path class="ln thin" pathLength="1" style="--d:2.0s;--t:.7s" d="M120 134c-4 8-4 14 0 20 4-6 4-12 0-20z"/>
+
+      <!-- fleur : de la coupe vers le cœur -->
+      <path class="ln" pathLength="1" style="--d:.3s;--t:1.4s" d="M78 80c-2 32 18 54 42 56 24-2 44-24 42-56"/>
+      <path class="ln" pathLength="1" style="--d:.8s;--t:1.2s" d="M78 80C64 62 72 44 94 42c10-1 20 3 26 9"/>
+      <path class="ln" pathLength="1" style="--d:.9s;--t:1.2s" d="M162 80c14-18 6-36-16-38-10-1-20 3-26 9"/>
+      <path class="ln" pathLength="1" style="--d:1.2s;--t:1.1s" d="M88 104c12 20 52 20 64 0"/>
+      <path class="ln thin" pathLength="1" style="--d:1.4s;--t:1.0s" d="M92 62c-10 18-6 44 14 56"/>
+      <path class="ln thin" pathLength="1" style="--d:1.5s;--t:1.0s" d="M148 62c10 18 6 44-14 56"/>
+      <path class="ln" pathLength="1" style="--d:1.7s;--t:1.4s" d="M97 56c12-8 34-8 46 0"/>
+      <path class="ln" pathLength="1" style="--d:2.0s;--t:1.5s" d="M120 92c-8-6-16 2-10 10 7 8 22 2 21-10-1-14-23-16-29-2-6 16 6 30 22 28"/>
+    </svg>
+  </div>
+
+  <svg class="title" viewBox="0 0 360 56" aria-hidden="true">
+    <text id="titleText" x="180" y="40" text-anchor="middle" textLength="330" lengthAdjust="spacing">MINI PAPINO MD</text>
+  </svg>
+  <div class="by-intro" aria-hidden="true">créé par <b>DEV PAPINO 🌹</b></div>
+
+  <div class="skip" aria-hidden="true">
+    <span class="bar"><i></i></span>
+    <span>Touche l’écran pour entrer</span>
+  </div>
+</div>
+
 <div class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <div class="wrap">
@@ -198,6 +325,31 @@ copyBtn.addEventListener('click', async () => {
 });
 btn.addEventListener('click', getCode);
 input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
+
+// ───────── INTRO : rose dessinée → nom écrit → entrée (tap = passer) ─────────
+(function(){
+  const splash = document.getElementById('splash');
+  const wrap = document.querySelector('.wrap');
+  document.body.classList.add('intro');
+  wrap.inert = true;
+  let done = false, autoTimer = null;
+
+  function enter(){
+    if (done) return; done = true;
+    clearTimeout(autoTimer);
+    splash.classList.add('leave');
+    document.body.classList.remove('intro');
+    wrap.inert = false;
+    setTimeout(() => splash.remove(), 900);
+  }
+  splash.addEventListener('click', enter);
+  splash.addEventListener('keydown', e => { if (['Enter',' ','Escape'].includes(e.key)) { e.preventDefault(); enter(); } });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { splash.classList.add('go'); autoTimer = setTimeout(enter, reduced ? 2500 : 8400); };
+  // on attend la police (sinon le texte se redessine) — 1,5 s maximum
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start);
+})();
 </script>
 </body>
 </html>
