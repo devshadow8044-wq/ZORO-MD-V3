@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MINI PAPINO MD | Pairing</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#3a0a24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAPINO MD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -232,6 +240,7 @@
     <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">📢 Telegram 1</a>
     <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">📢 Telegram 2</a>
   </div>
+  <button id="installBtn" class="ghost hidden" type="button">📲 Installer l’application</button>
   <div class="foot">MINI PAPINO MD · DEV PAPINO 🌹</div>
 </div>
 
@@ -344,6 +353,24 @@ input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
   // on attend la police (sinon le texte se redessine) — 1,5 s maximum
   Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start);
 })();
+
+// ───────── Installation comme application (PWA) ─────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+let installEvt = null;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e;
+  installBtn.classList.remove('hidden');
+});
+installBtn.addEventListener('click', async () => {
+  if (!installEvt) return;
+  installEvt.prompt();
+  await installEvt.userChoice.catch(() => {});
+  installEvt = null; installBtn.classList.add('hidden');
+});
+window.addEventListener('appinstalled', () => installBtn.classList.add('hidden'));
 </script>
 </body>
 </html>
