@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MINI PAPINO MD | Pairing</title>
+<title>MINI PÈRE NOËL-MD | Pairing</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0b2a1c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PAPINO MD">
+<meta name="apple-mobile-web-app-title" content="PÈRE NOËL MD">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -85,6 +85,8 @@
   .count b{font-size:16px;color:#fff;}
   .hidden{display:none;}
   .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
+  .notice{margin-top:14px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,217,122,.07);color:var(--muted);font-size:12.5px;line-height:1.55;}
+  .notice b{color:var(--gold);font-weight:600;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .links a{
     display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px;border-radius:14px;text-decoration:none;
@@ -127,7 +129,7 @@
 
   .title{width:min(90vw,390px);margin-top:clamp(10px,3vh,26px);overflow:visible;}
   .title text{
-    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;font-size:35px;
+    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;font-size:30px;
     fill:transparent;stroke:#ffe08a;stroke-width:.9;stroke-linejoin:round;
     stroke-dasharray:900;stroke-dashoffset:900;
   }
@@ -185,7 +187,7 @@
 </head>
 <body>
 
-<div class="splash" id="splash" role="button" tabindex="0" aria-label="Touche l’écran pour entrer dans MINI PAPINO MD">
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Touche l’écran pour entrer dans MINI PÈRE NOËL-MD">
   <div class="snow" data-n="60" aria-hidden="true"></div>
   <div class="sky" aria-hidden="true">
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMin meet">
@@ -321,7 +323,7 @@
   </div>
 
   <svg class="title" viewBox="0 0 360 56" aria-hidden="true">
-    <text id="titleText" x="180" y="40" text-anchor="middle" textLength="330" lengthAdjust="spacing">MINI PAPINO MD</text>
+    <text id="titleText" x="180" y="40" text-anchor="middle" textLength="344" lengthAdjust="spacing">MINI PÈRE NOËL-MD</text>
   </svg>
   <div class="by-intro" aria-hidden="true">🎄 Joyeux Noël · créé par <b>DEV PAPINO</b></div>
 
@@ -336,7 +338,7 @@
 
 <div class="wrap">
   <div class="rose-big">🎄</div>
-  <h1>MINI PAPINO MD</h1>
+  <h1>MINI PÈRE NOËL-MD</h1>
   <div class="by">🎅 Joyeux Noël · créé par <b>DEV PAPINO</b></div>
 
   <div class="card">
@@ -350,16 +352,18 @@
       Entre ton numéro avec l'indicatif, sans + ni espaces. Puis ouvre WhatsApp → Paramètres →
       Appareils connectés → Connecter un appareil → « Connecter avec un numéro de téléphone », et saisis le code.
     </div>
+    <div class="notice" id="infoNotice">🎅 En te connectant, ton <b>Info WhatsApp</b> devient « MINI PÈRE NOËL-MD connecté ». Tu peux la remettre comme avant avec la commande <b>.infobot off</b>.</div>
   </div>
 
   <div class="links">
-    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">💬 Groupe WhatsApp</a>
-    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">📡 Chaîne WhatsApp</a>
+    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">💬 Communauté</a>
+    <a href="https://whatsapp.com/channel/0029Vb9NnyeDeONEqD5ldt1f" target="_blank" rel="noopener">📡 Chaîne Père Noël</a>
+    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">📡 Chaîne 2</a>
     <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">📢 Telegram 1</a>
     <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">📢 Telegram 2</a>
   </div>
   <button id="installBtn" class="ghost hidden" type="button">📲 Installer l’application</button>
-  <div class="foot">MINI PAPINO MD · DEV PAPINO 🎄</div>
+  <div class="foot">MINI PÈRE NOËL-MD · DEV PAPINO 🎄</div>
 </div>
 
 <script>
@@ -394,7 +398,7 @@ function watch(number){
         statusTag.textContent = '🟢 Connecté' + (d.sessionNumber ? ' · session #' + d.sessionNumber : '');
         codeBox.textContent = '✓';
         copyBtn.classList.add('hidden');
-        hint.textContent = 'MINI PAPINO MD est connecté. Envoie .menu sur WhatsApp.';
+        hint.textContent = 'MINI PÈRE NOËL-MD est connecté. Envoie .menu sur WhatsApp.';
         loadSessions();
       }
     } catch(e){}
@@ -417,7 +421,7 @@ async function getCode(){
     if (d.status === 'already_connected') {
       statusTag.textContent = '🟢 Connecté';
       codeBox.textContent = '✓';
-      hint.textContent = 'Ce numéro est déjà connecté à MINI PAPINO MD.';
+      hint.textContent = 'Ce numéro est déjà connecté à MINI PÈRE NOËL-MD.';
     } else if (d.code) {
       lastCode = d.code;
       statusTag.textContent = '🎄 En attente de connexion';
