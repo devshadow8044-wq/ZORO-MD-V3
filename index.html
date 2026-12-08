@@ -107,6 +107,66 @@
   .sheet .acts button{margin:0;padding:12px 10px;font-size:15px;}
   .sheet .later{background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;}
   @media (prefers-reduced-motion:reduce){.snow i,.tw,.sleigh,.smoke,.swing,#garland b{animation:none;}.sheet,.sheet.show{transition:none;}}
+
+  /* ───── couleurs en plus ───── */
+  body{background:radial-gradient(520px 380px at 0% 0%,rgba(214,40,57,.45),transparent 70%),radial-gradient(560px 420px at 100% 30%,rgba(31,157,85,.4),transparent 70%),radial-gradient(500px 400px at 50% 100%,rgba(244,201,93,.18),transparent 70%),var(--night);background-attachment:fixed;}
+  .card{border-color:transparent;background:linear-gradient(180deg,#0f3321,#09190f) padding-box,linear-gradient(135deg,#ff4d4d,#ffd45e,#7dffa0,#5cc8ff,#ff8ad8,#ff4d4d) border-box;border-width:3px;background-size:100% 100%,300% 300%;animation:rb 8s linear infinite;}
+  @keyframes rb{to{background-position:0 0,300% 0;}}
+  .ribbon{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;white-space:nowrap;padding:8px 26px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(17px,5.2vw,22px);letter-spacing:1px;color:#fff;
+    background:linear-gradient(135deg,#f0414f,#a5101e);border:2px solid var(--gold);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 22px rgba(255,77,77,.45);text-shadow:0 2px 0 rgba(90,0,10,.6);}
+  .ribbon::before,.ribbon::after{content:'';position:absolute;top:8px;width:20px;height:100%;background:#8c0d19;border:2px solid var(--gold);z-index:-1;}
+  .ribbon::before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%);}
+  .ribbon::after{right:-16px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%);}
+  .links a:nth-child(1){background:linear-gradient(135deg,#2fbf71,#0f6b3a);}
+  .links a:nth-child(2){background:linear-gradient(135deg,#ff5a5f,#a50f19);}
+  .links a:nth-child(3){background:linear-gradient(135deg,#f6c445,#c27b0a);}
+  .links a:nth-child(4){background:linear-gradient(135deg,#4aa8ff,#1b5fb0);}
+  .links a:nth-child(5){background:linear-gradient(135deg,#b06be8,#6a2fa8);}
+  .links a{border-color:rgba(255,255,255,.3);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);}
+  .stat:nth-child(1){background:linear-gradient(135deg,rgba(214,40,57,.35),rgba(0,0,0,.3));}
+  .stat:nth-child(2){background:linear-gradient(135deg,rgba(31,157,85,.35),rgba(0,0,0,.3));}
+  h1{background:linear-gradient(90deg,#fff 0%,#ffe08a 60%,#ff9aa2);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  /* ───── intro : le sapin se dessine ───── */
+  body.intro{overflow:hidden;}
+  body.intro header,body.intro main{opacity:0;transform:translateY(14px);}
+  header,main{transition:opacity .6s ease .1s,transform .6s ease .1s;}
+  .splash{position:fixed;inset:0;z-index:100;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+    background:radial-gradient(420px 360px at 15% 12%,rgba(214,40,57,.55),transparent 70%),radial-gradient(460px 380px at 90% 70%,rgba(47,191,113,.45),transparent 70%),radial-gradient(800px 600px at 50% 40%,#123f2a,#04110b 75%);
+    transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;}
+  .splash.leave{opacity:0;transform:scale(1.05);visibility:hidden;pointer-events:none;}
+  .splash .snow{position:absolute;z-index:0;}
+  .emblem{position:relative;z-index:1;width:min(70vw,310px);aspect-ratio:240/260;}
+  .emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .ring{fill:rgba(190,225,255,.06);stroke:rgba(200,230,255,.5);stroke-width:1;stroke-dasharray:760;stroke-dashoffset:760;}
+  .p,.cap,.wire{stroke-dasharray:1;stroke-dashoffset:1;}
+  .p{stroke:rgba(255,255,255,.55);stroke-width:1;stroke-linejoin:round;fill-opacity:0;}
+  .cap{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;}
+  .wire{fill:none;stroke:#ffd97a;stroke-width:1.2;stroke-linecap:round;}
+  .pop{transform:scale(0);transform-box:fill-box;transform-origin:center;}
+  .bulb{filter:drop-shadow(0 0 4px var(--c));}
+  .go .ring{animation:rg 1s ease-out forwards;}
+  @keyframes rg{to{stroke-dashoffset:0;}}
+  .go .p{animation:dr var(--t,.5s) ease var(--d,0s) forwards,pf .4s ease calc(var(--d,0s) + var(--t,.5s)) forwards;}
+  .go .cap,.go .wire{animation:dr var(--t,.5s) ease var(--d,0s) forwards;}
+  .go .pop{animation:pp .45s cubic-bezier(.3,1.7,.5,1) var(--d,0s) forwards;}
+  .go .bulb{animation:pp .45s cubic-bezier(.3,1.7,.5,1) var(--d,0s) forwards,bulb 1s ease-in-out calc(var(--d,0s) + .6s) infinite alternate;}
+  @keyframes dr{to{stroke-dashoffset:0;}} @keyframes pf{to{fill-opacity:1;}} @keyframes pp{to{transform:scale(1);}}
+  .glow{position:absolute;left:50%;top:36%;width:90%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,217,122,.5),rgba(255,120,120,.15) 45%,transparent 70%);opacity:0;filter:blur(8px);}
+  .go .glow{animation:gl 1.2s ease 1.8s forwards;} @keyframes gl{to{opacity:1;}}
+  .title{position:relative;z-index:1;width:min(92vw,400px);margin-top:clamp(8px,2.5vh,22px);overflow:visible;}
+  .title text{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:800;font-size:31px;fill:transparent;stroke:#ffe08a;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;}
+  .go .title text{animation:wr 1.5s cubic-bezier(.5,.05,.3,1) 2.3s forwards,fi .5s ease 3.7s forwards;}
+  @keyframes wr{to{stroke-dashoffset:0;}} @keyframes fi{to{fill:#fff4d6;stroke:#ffd166;}}
+  .by-intro{position:relative;z-index:1;margin-top:10px;font-size:14px;color:var(--muted);opacity:0;}
+  .by-intro b{color:var(--gold);}
+  .go .by-intro{animation:fo .5s ease 4s forwards;} @keyframes fo{to{opacity:1;}}
+  .skip{position:absolute;z-index:1;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:rgba(191,216,201,.8);}
+  .skip .bar{display:block;width:min(70vw,320px);height:3px;margin:0 auto 12px;background:rgba(255,217,122,.2);border-radius:3px;overflow:hidden;}
+  .skip .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d4d,#ffd45e,#7dffa0,#5cc8ff);transform:scaleX(0);transform-origin:left;}
+  .go .skip .bar i{animation:fb 5s linear forwards;} @keyframes fb{to{transform:scaleX(1);}}
+  @media (prefers-reduced-motion:reduce){.splash *{animation-duration:.01s !important;animation-delay:0s !important;}.card{animation:none;}}
 </style>
 </head>
 <body>
@@ -124,6 +184,47 @@
     <symbol id="snowman" viewBox="0 0 50 80"><circle cx="25" cy="58" r="20" fill="url(#gs)"/><circle cx="25" cy="30" r="14" fill="url(#gs)"/><rect x="13" y="12" width="24" height="5" rx="2" fill="#222"/><rect x="17" y="2" width="16" height="12" rx="2" fill="#222"/><rect x="17" y="10" width="16" height="3" fill="#d62839"/><circle cx="20" cy="28" r="1.8" fill="#222"/><circle cx="30" cy="28" r="1.8" fill="#222"/><path d="M25 32L38 35L25 37Z" fill="#f08a24"/><path d="M12 42Q25 50 38 42L38 48Q25 55 12 48Z" fill="#d62839"/><circle cx="25" cy="58" r="2" fill="#222"/><circle cx="25" cy="66" r="2" fill="#222"/><path d="M6 52L-6 42M44 52L56 42" stroke="#5a3018" stroke-width="2.5" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
+
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="Touche l’écran pour entrer dans MINI PÈRE NOËL-MD">
+  <div class="snow" data-n="50" aria-hidden="true"></div>
+  <div class="emblem" aria-hidden="true">
+    <div class="glow"></div>
+    <svg viewBox="0 0 240 260" id="tree">
+      <defs>
+        <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4be39a"/><stop offset="1" stop-color="#14864c"/></linearGradient>
+        <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36c97d"/><stop offset="1" stop-color="#0f7040"/></linearGradient>
+        <linearGradient id="t3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27b56a"/><stop offset="1" stop-color="#0a5a34"/></linearGradient>
+        <linearGradient id="tk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3b1e"/><stop offset=".5" stop-color="#b06a35"/><stop offset="1" stop-color="#5a3018"/></linearGradient>
+        <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd7ee"/></linearGradient>
+        <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3121b"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#1b6fb8"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58bff"/><stop offset="1" stop-color="#6a2fa8"/></linearGradient>
+        <clipPath id="gl"><circle cx="120" cy="130" r="115"/></clipPath>
+      </defs>
+      <circle class="ring" cx="120" cy="130" r="116"/>
+      <g clip-path="url(#gl)"><path class="p" pathLength="1" fill="url(#gd)" style="--d:.1s;--t:.5s" d="M4 206C60 214 180 214 236 206L236 262L4 262Z"/></g>
+      <path class="p" pathLength="1" fill="url(#tk)" style="--d:.4s;--t:.3s" d="M114 205L113 224C117 226 123 226 127 224L126 205Z"/>
+      <path class="p" pathLength="1" fill="url(#t3)" style="--d:.6s;--t:.6s" d="M120 104C104 138 70 170 38 200C56 208 72 200 86 205C102 210 138 210 154 205C168 200 184 208 202 200C170 170 136 138 120 104Z"/>
+      <path class="p" pathLength="1" fill="url(#t2)" style="--d:1s;--t:.6s" d="M120 68C108 92 84 118 62 148C76 154 90 148 100 152C110 156 130 156 140 152C150 148 164 154 178 148C156 118 132 92 120 68Z"/>
+      <path class="p" pathLength="1" fill="url(#t1)" style="--d:1.4s;--t:.55s" d="M120 40C112 58 98 76 86 100C96 104 104 100 110 102C116 104 124 104 130 102C136 100 144 104 154 100C142 76 128 58 120 40Z"/>
+      <path class="cap" pathLength="1" style="--d:1.7s;--t:.4s" d="M90 100C98 104 104 100 110 102C116 104 124 104 130 102C136 100 142 104 150 100"/>
+      <path class="cap" pathLength="1" style="--d:1.8s;--t:.4s" d="M66 148C78 154 90 148 100 152C110 156 130 156 140 152C150 148 162 154 174 148"/>
+      <path class="cap" pathLength="1" style="--d:1.9s;--t:.4s" d="M42 199C58 207 72 199 86 204C102 209 138 209 154 204C168 199 184 207 198 199"/>
+      <path class="wire" pathLength="1" style="--d:1.9s;--t:.5s" d="M96 92C108 84 132 84 144 92"/>
+      <path class="wire" pathLength="1" style="--d:2s;--t:.5s" d="M74 140C100 127 140 127 166 140"/>
+      <path class="wire" pathLength="1" style="--d:2.1s;--t:.5s" d="M52 192C90 172 150 172 188 192"/>
+      <g id="bulbs"></g>
+      <g class="pop" style="--d:2.2s"><rect x="82" y="209" width="22" height="18" rx="2" fill="url(#g1)" stroke="rgba(255,255,255,.5)" stroke-width=".6"/><rect x="91" y="209" width="4" height="18" fill="#ffd45e"/><rect x="82" y="216" width="22" height="3.6" fill="#ffd45e"/><path d="M93 209C88 202 84 207 93 209C102 207 98 202 93 209Z" fill="#ffd45e"/></g>
+      <g class="pop" style="--d:2.3s"><rect x="138" y="213" width="19" height="14" rx="2" fill="url(#g2)" stroke="rgba(255,255,255,.5)" stroke-width=".6"/><rect x="146" y="213" width="3.4" height="14" fill="#fff"/><rect x="138" y="218" width="19" height="3" fill="#fff"/></g>
+      <g class="pop" style="--d:2.4s"><rect x="108" y="217" width="17" height="11" rx="2" fill="url(#g3)" stroke="rgba(255,255,255,.5)" stroke-width=".6"/><rect x="115" y="217" width="3" height="11" fill="#ffd45e"/></g>
+      <g class="pop" style="--d:2.5s;filter:drop-shadow(0 0 8px rgba(255,214,102,.95))"><path d="M120.0 21.0L123.4 30.3L133.3 30.7L125.5 36.8L128.2 46.3L120.0 40.8L111.8 46.3L114.5 36.8L106.7 30.7L116.6 30.3Z" fill="url(#st)" stroke="#fff3b0" stroke-width=".8" stroke-linejoin="round"/></g>
+    </svg>
+  </div>
+  <svg class="title" viewBox="0 0 360 56" aria-hidden="true"><text x="180" y="40" text-anchor="middle" textLength="344" lengthAdjust="spacing">MINI PÈRE NOËL-MD</text></svg>
+  <div class="by-intro" aria-hidden="true">Joyeux Noël · créé par <b>DEV PAPINO</b></div>
+  <div class="skip" aria-hidden="true"><span class="bar"><i></i></span>Touche l’écran pour entrer</div>
+</div>
 
 <div class="snow" data-n="44" aria-hidden="true"></div>
 
@@ -143,8 +244,8 @@
 
 <main>
   <section class="card">
-    <div class="hero" aria-hidden="true">
-      <svg viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice">
+    <div class="hero"><div class="ribbon">MINI PÈRE NOËL-MD</div>
+      <svg aria-hidden="true" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040c20"/><stop offset=".55" stop-color="#12315a"/><stop offset="1" stop-color="#2f6a86"/></linearGradient>
           <radialGradient id="moonG"><stop offset="0" stop-color="#fff6cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
@@ -365,7 +466,7 @@ window.addEventListener('appinstalled', () => installBtn.classList.add('hidden')
     sheet.classList.remove('show');
     try { localStorage.setItem('installSheetUntil', String(Date.now() + days * 86400e3)); } catch (_) {}
   };
-  if (!standalone && Date.now() > hiddenUntil) setTimeout(() => sheet.classList.add('show'), 2500);
+  window.__afterIntro = () => { if (!standalone && Date.now() > hiddenUntil) sheet.classList.add('show'); };
   inst.addEventListener('click', async () => {
     if (installEvt) {
       installEvt.prompt();
@@ -396,6 +497,42 @@ window.addEventListener('appinstalled', () => installBtn.classList.add('hidden')
     g.innerHTML = `<svg viewBox="0 0 ${w} 30" preserveAspectRatio="none"><path d="${d}"/></svg>` + b;
   }
   draw(); addEventListener('resize', draw);
+})();
+// intro : le sapin se dessine, puis le nom du bot s'écrit
+(function(){
+  const splash = document.getElementById('splash'), bulbs = document.getElementById('bulbs');
+  const cols = ['#ff4d4d','#ffd45e','#5cc8ff','#ff8ad8','#7dffa0','#ff9a3c','#c58bff'];
+  const wires = [[[96,92],[108,84],[132,84],[144,92],7,1.9],[[74,140],[100,127],[140,127],[166,140],9,2.0],[[52,192],[90,172],[150,172],[188,192],11,2.1]];
+  let k = 0, h = '';
+  wires.forEach(([a,b,c,d,n,t0]) => {
+    for (let i = 0; i < n; i++) {
+      const t = (i + .5) / n, u = 1 - t;
+      const x = u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0];
+      const y = u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1];
+      const col = cols[k++ % cols.length];
+      h += `<circle class="bulb pop" style="--d:${(t0 + .5 + i*.05).toFixed(2)}s;--c:${col}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${col}"/>`;
+    }
+  });
+  [[118,70,'#e63946'],[108,92,'#4aa8ff'],[132,88,'#ffd45e'],[96,150,'#ffd45e'],[120,120,'#e63946'],[146,152,'#4aa8ff'],[106,134,'#ff8ad8'],[70,198,'#e63946'],[98,186,'#ffd45e'],[124,178,'#4aa8ff'],[152,194,'#e63946'],[176,200,'#ffd45e']]
+    .forEach(([x,y,c],i) => { h += `<g class="pop" style="--d:${(2.3 + i*.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="4.6" fill="${c}" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="${x-1.4}" cy="${y-1.5}" r="1.2" fill="#fff" opacity=".8"/></g>`; });
+  bulbs.innerHTML = h;
+
+  document.body.classList.add('intro');
+  let done = false, timer = null;
+  function enter(){
+    if (done) return; done = true; clearTimeout(timer);
+    splash.classList.add('leave');
+    document.body.classList.remove('intro');
+    if (window.__afterIntro) setTimeout(window.__afterIntro, 1200);
+    setTimeout(() => splash.remove(), 700);
+  }
+  splash.addEventListener('click', enter);
+  splash.addEventListener('keydown', e => { if (['Enter',' ','Escape'].includes(e.key)) { e.preventDefault(); enter(); } });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => {
+    splash.classList.add('go');
+    timer = setTimeout(enter, reduced ? 1500 : 5200);
+  });
 })();
 </script>
 </body>
