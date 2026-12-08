@@ -15,87 +15,84 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --night:#07160f; --pine:#0d2a1c; --pine2:#123a27; --red:#d62839; --red2:#ff6b6b;
-    --gold:#f4c95d; --cream:#fff4dc; --muted:#a9c4b4; --line:rgba(244,201,93,.22);
-    color-scheme: dark;
-  }
+  :root{--night:#07160f;--pine:#0d2a1c;--red:#d62839;--red2:#ff6b6b;--gold:#f4c95d;--cream:#fff4dc;--muted:#a9c4b4;--line:rgba(244,201,93,.28);color-scheme:dark;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{background:var(--night);}
-  body{
-    font-family:'Figtree',-apple-system,Segoe UI,Roboto,sans-serif;color:var(--cream);min-height:100vh;
-    background:radial-gradient(900px 520px at 50% -10%, #17402b 0%, var(--night) 62%);
-    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow-x:hidden;
-  }
-
-  /* neige */
-  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  body{font-family:'Figtree',-apple-system,Segoe UI,Roboto,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+    background:radial-gradient(900px 520px at 50% -10%,#1b4a31 0%,var(--night) 62%);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
   .snow i{position:absolute;top:-4vh;border-radius:50%;background:#fff;animation:fall linear infinite;}
   @keyframes fall{to{transform:translate3d(var(--dx,30px),108vh,0);}}
 
-  /* en-tête */
-  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 18px;
-    background:rgba(7,22,15,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .logo{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:24px;
-    background:radial-gradient(circle at 35% 30%,#ff7b7b,var(--red) 55%,#7a0a16);box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(214,40,57,.45);}
-  .brand{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(15px,4.6vw,19px);letter-spacing:1.5px;line-height:1.1;white-space:nowrap;}
-  .ver{margin-left:2px;font-family:'Figtree',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--gold);
-    border:1px solid var(--line);border-radius:7px;padding:3px 8px;vertical-align:middle;}
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;
+    background:linear-gradient(180deg,#5c0a14,#3a0710);border-bottom:3px solid transparent;
+    border-image:repeating-linear-gradient(135deg,#fff 0 8px,#d62839 8px 16px) 1;box-shadow:0 8px 24px rgba(0,0,0,.45);}
+  .logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));}
+  .brand{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(14px,4.4vw,18px);letter-spacing:1.4px;line-height:1.15;color:#fff;white-space:nowrap;}
+  .brand small{display:block;font-family:'Figtree',sans-serif;font-weight:600;font-size:11px;letter-spacing:1px;color:var(--gold);}
   .pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;
-    background:rgba(31,191,111,.12);border:1px solid rgba(31,191,111,.45);color:#5be3a0;}
+    background:rgba(8,40,24,.8);border:1px solid rgba(46,224,143,.55);color:#5be3a0;}
   .pill i{width:8px;height:8px;border-radius:50%;background:#2ee08f;box-shadow:0 0 8px #2ee08f;}
-  .pill.off{background:rgba(214,40,57,.12);border-color:rgba(214,40,57,.5);color:var(--red2);}
+  .pill.off{border-color:rgba(255,107,107,.6);color:var(--red2);}
   .pill.off i{background:var(--red);box-shadow:0 0 8px var(--red);}
+  #garland{position:absolute;left:0;right:0;top:100%;height:30px;pointer-events:none;}
+  #garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  #garland path{fill:none;stroke:#1a0508;stroke-width:1.6;}
+  #garland b{position:absolute;width:9px;height:13px;margin:-1px 0 0 -4.5px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:bulb 1.8s ease-in-out infinite alternate;animation-delay:var(--dl);}
+  @keyframes bulb{from{opacity:.35;}to{opacity:1;}}
 
-  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 16px 36px;}
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:34px 16px 36px;}
+  .card{position:relative;border:2px solid var(--gold);border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#0f3321,#09190f);
+    box-shadow:0 0 0 5px rgba(244,201,93,.1),0 26px 60px rgba(0,0,0,.55);}
+  .hero{position:relative;height:310px;overflow:hidden;}
+  .hero>svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,transparent,#0f3321);}
+  .tw{animation:tw 1.6s ease-in-out infinite alternate;}
+  @keyframes tw{from{opacity:.3;}to{opacity:1;}}
+  .sleigh{animation:fly 15s linear infinite;}
+  @keyframes fly{from{transform:translate(-140px,50px);}50%{transform:translate(190px,-6px);}to{transform:translate(540px,54px);}}
+  .smoke{animation:smoke 4s ease-out infinite;opacity:0;}
+  @keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6);}100%{opacity:0;transform:translate(10px,-34px) scale(1.5);}}
+  .swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate;}
+  @keyframes swing{from{transform:rotate(-5deg);}to{transform:rotate(5deg);}}
 
-  /* carte */
-  .card{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,var(--pine),#09190f);
-    box-shadow:0 24px 60px rgba(0,0,0,.5);}
-  .hero{position:relative;height:300px;overflow:hidden;background:#0a2a45;}
-  .hero svg{position:absolute;inset:0;width:100%;height:100%;}
-  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent,var(--pine));}
-  .twinkle{animation:tw 1.6s ease-in-out infinite alternate;}
-  @keyframes tw{from{opacity:.35;}to{opacity:1;}}
-  .sleigh{animation:fly 14s linear infinite;}
-  @keyframes fly{from{transform:translate(-120px,40px);}50%{transform:translate(200px,-4px);}to{transform:translate(520px,46px);}}
-
-  .body{padding:6px 24px 28px;}
+  .body{position:relative;padding:4px 24px 28px;}
+  .holly{position:absolute;right:14px;top:-6px;width:84px;height:60px;}
   .kicker{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:1.6px;color:var(--gold);}
-  h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.08;margin-top:12px;color:#fff;}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.08;margin-top:12px;color:#fff;max-width:11em;}
   .sub{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.55;}
-  .tag{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--gold);background:rgba(244,201,93,.07);}
+  .tag{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--gold);background:rgba(244,201,93,.08);}
 
-  .box{margin-top:20px;padding:10px;border:1px solid var(--line);border-radius:22px;background:rgba(0,0,0,.28);}
+  .box{margin-top:20px;padding:10px;border:2px dashed var(--line);border-radius:24px;background:rgba(0,0,0,.3);}
   .field{display:flex;align-items:center;gap:10px;padding:4px 14px 8px;}
   .field .plus{color:var(--red2);font-size:22px;font-weight:700;}
   .field input{width:100%;border:0;background:transparent;color:var(--cream);font:500 20px 'Figtree',sans-serif;letter-spacing:2.4px;padding:12px 0;outline:none;}
   .field input::placeholder{color:#58786a;}
-  .box:focus-within{border-color:var(--red2);box-shadow:0 0 0 3px rgba(214,40,57,.22);}
-  button{width:100%;padding:16px;border:0;border-radius:16px;color:#fff;font:700 16px 'Figtree',sans-serif;cursor:pointer;
-    background:linear-gradient(135deg,#f0414f,#a5101e);box-shadow:0 10px 26px rgba(214,40,57,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s;}
+  .box:focus-within{border-color:var(--red2);box-shadow:0 0 0 3px rgba(214,40,57,.25);}
+  button{width:100%;padding:16px;border:0;border-radius:16px;color:#fff;font:700 16px 'Figtree',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,#f0414f,#a5101e);box-shadow:0 10px 26px rgba(214,40,57,.4),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 2px rgba(244,201,93,.55);transition:transform .15s;}
+  button svg{width:24px;height:24px;flex:none;}
   button:active{transform:scale(.98);}
   button:disabled{opacity:.6;cursor:default;}
   button.ghost{margin-top:10px;padding:12px;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--cream);box-shadow:none;}
-  .hidden{display:none;}
-  .code{margin:20px 0 4px;text-align:center;font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:34px;letter-spacing:5px;word-break:break-all;color:var(--gold);}
+  .hidden{display:none !important;}
+  .code{margin:20px 0 4px;text-align:center;font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:34px;letter-spacing:5px;word-break:break-all;color:var(--gold);text-shadow:0 0 18px rgba(244,201,93,.4);}
   .hint{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.6;}
-  .notice{margin-top:14px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(244,201,93,.06);color:var(--muted);font-size:12.5px;line-height:1.55;}
+  .notice{margin-top:14px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(244,201,93,.07);color:var(--muted);font-size:12.5px;line-height:1.55;}
   .notice b{color:var(--gold);font-weight:600;}
 
-  .stats{display:flex;gap:34px;margin-top:26px;}
-  .stat{padding-left:14px;border-left:3px solid var(--red);}
-  .stat.g{border-color:#2ee08f;}
-  .stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:32px;font-weight:800;line-height:1.1;color:#fff;}
-  .stat span{font-size:12.5px;letter-spacing:1.8px;color:var(--muted);}
+  .stats{display:flex;gap:14px;margin-top:26px;}
+  .stat{flex:1;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid var(--line);}
+  .stat svg{width:42px;height:42px;flex:none;}
+  .stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:800;line-height:1.05;color:#fff;}
+  .stat span{font-size:11.5px;letter-spacing:1.6px;color:var(--muted);}
 
-  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
-  .links a{flex:1 1 auto;text-align:center;padding:11px 14px;border-radius:999px;text-decoration:none;color:var(--cream);font-size:13px;font-weight:600;
-    border:1px solid var(--line);background:rgba(255,255,255,.04);}
-  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px;}
+  .cane{height:12px;border-radius:6px;margin:22px 4px 0;background:repeating-linear-gradient(135deg,#fff 0 8px,#d62839 8px 16px);box-shadow:0 3px 10px rgba(0,0,0,.4);}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .links a{flex:1 1 auto;text-align:center;padding:11px 14px;border-radius:999px;text-decoration:none;color:var(--cream);font-size:13px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.05);}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;}
   #installBtn{margin-top:14px;}
 
-  /* fenêtre d'installation */
   .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:520px;margin:0 auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
     background:linear-gradient(180deg,rgba(14,48,32,.98),rgba(5,20,12,.99));border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
     box-shadow:0 -14px 40px rgba(0,0,0,.55);transform:translateY(110%);visibility:hidden;transition:transform .45s ease,visibility 0s linear .45s;}
@@ -109,65 +106,90 @@
   .sheet .acts{display:flex;gap:10px;margin-top:14px;}
   .sheet .acts button{margin:0;padding:12px 10px;font-size:15px;}
   .sheet .later{background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;}
-
-  @media (prefers-reduced-motion:reduce){.snow i,.twinkle,.sleigh{animation:none;}.sheet,.sheet.show{transition:none;}}
+  @media (prefers-reduced-motion:reduce){.snow i,.tw,.sleigh,.smoke,.swing,#garland b{animation:none;}.sheet,.sheet.show{transition:none;}}
 </style>
 </head>
 <body>
 
-<div class="snow" data-n="40" aria-hidden="true"></div>
+<!-- bibliothèque d'icônes de Noël -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fbf71"/><stop offset="1" stop-color="#0b5230"/></linearGradient>
+    <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d3ea"/></linearGradient>
+    <radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".55"/></radialGradient>
+    <symbol id="pine" viewBox="0 0 60 90"><rect x="26" y="76" width="8" height="12" fill="#5a3018"/><path d="M30 4L10 38H50Z" fill="url(#gp)"/><path d="M30 24L6 64H54Z" fill="url(#gp)"/><path d="M30 44L2 82H58Z" fill="url(#gp)"/><path d="M30 4L22 18Q30 22 38 18Z M30 24L19 40Q30 45 41 40Z M30 44L14 66Q30 72 46 66Z" fill="#fff" opacity=".92"/></symbol>
+    <symbol id="bauble" viewBox="0 0 30 40"><rect x="12" y="0" width="6" height="7" rx="1" fill="#f4c95d"/><circle cx="15" cy="24" r="14" fill="url(#gb)"/><path d="M5 22Q15 30 25 22" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><path d="M6 28Q15 36 24 28" stroke="#f4c95d" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="gift" viewBox="0 0 40 40"><rect x="3" y="14" width="34" height="24" rx="3" fill="currentColor"/><rect x="1" y="9" width="38" height="9" rx="3" fill="currentColor"/><rect x="1" y="9" width="38" height="9" rx="3" fill="#fff" opacity=".18"/><rect x="17.5" y="9" width="5" height="29" fill="#f4c95d"/><path d="M20 9C12 -2 6 5 14 9ZM20 9C28 -2 34 5 26 9Z" fill="#f4c95d" stroke="#c9961f" stroke-width="1"/></symbol>
+    <symbol id="holly" viewBox="0 0 84 60"><path d="M42 36C30 14 8 14 4 26C12 38 30 42 42 36Z" fill="#1f9d55" stroke="#0a4d2a"/><path d="M42 36C54 14 76 14 80 26C72 38 54 42 42 36Z" fill="#177a44" stroke="#0a4d2a"/><path d="M8 26Q26 28 40 36M76 26Q58 28 44 36" stroke="#0a4d2a" fill="none"/><circle cx="38" cy="42" r="7" fill="#e63946" stroke="#8d0f1c"/><circle cx="50" cy="44" r="7" fill="#e63946" stroke="#8d0f1c"/><circle cx="44" cy="51" r="7" fill="#e63946" stroke="#8d0f1c"/><circle cx="36" cy="40" r="2" fill="#fff" opacity=".8"/><circle cx="48" cy="42" r="2" fill="#fff" opacity=".8"/><circle cx="42" cy="49" r="2" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="snowman" viewBox="0 0 50 80"><circle cx="25" cy="58" r="20" fill="url(#gs)"/><circle cx="25" cy="30" r="14" fill="url(#gs)"/><rect x="13" y="12" width="24" height="5" rx="2" fill="#222"/><rect x="17" y="2" width="16" height="12" rx="2" fill="#222"/><rect x="17" y="10" width="16" height="3" fill="#d62839"/><circle cx="20" cy="28" r="1.8" fill="#222"/><circle cx="30" cy="28" r="1.8" fill="#222"/><path d="M25 32L38 35L25 37Z" fill="#f08a24"/><path d="M12 42Q25 50 38 42L38 48Q25 55 12 48Z" fill="#d62839"/><circle cx="25" cy="58" r="2" fill="#222"/><circle cx="25" cy="66" r="2" fill="#222"/><path d="M6 52L-6 42M44 52L56 42" stroke="#5a3018" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="snow" data-n="44" aria-hidden="true"></div>
 
 <header>
-  <div class="logo" aria-hidden="true">🎅</div>
-  <div class="brand">MINI PÈRE NOËL <span class="ver">MD</span></div>
+  <svg class="logo" viewBox="0 0 60 60" aria-label="Couronne de Noël">
+    <circle cx="30" cy="30" r="19" fill="none" stroke="#0f6b3a" stroke-width="12"/>
+    <circle cx="30" cy="30" r="19" fill="none" stroke="#2fbf71" stroke-width="8" stroke-dasharray="5 3"/>
+    <circle cx="30" cy="30" r="19" fill="none" stroke="#7dffa0" stroke-width="2" stroke-dasharray="2 7"/>
+    <circle cx="14" cy="22" r="3" fill="#e63946"/><circle cx="46" cy="38" r="3" fill="#e63946"/><circle cx="40" cy="14" r="3" fill="#ffd45e"/><circle cx="20" cy="46" r="3" fill="#ffd45e"/>
+    <path d="M30 49C22 44 16 52 24 56C27 55 29 52 30 49ZM30 49C38 44 44 52 36 56C33 55 31 52 30 49Z" fill="#d62839" stroke="#ffd97a" stroke-width="1.2"/>
+    <circle cx="30" cy="50" r="3.5" fill="#ff5a5f" stroke="#ffd97a"/>
+  </svg>
+  <div class="brand">MINI PÈRE NOËL-MD<small>Pairing officiel · 2026</small></div>
   <span class="pill" id="pill"><i></i><span id="pillTxt">En ligne</span></span>
+  <div id="garland" aria-hidden="true"></div>
 </header>
 
 <main>
   <section class="card">
     <div class="hero" aria-hidden="true">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f24"/><stop offset=".6" stop-color="#14365a"/><stop offset="1" stop-color="#2a5c7a"/></linearGradient>
-          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9d3ea"/></linearGradient>
-          <linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fbf71"/><stop offset="1" stop-color="#0c5a33"/></linearGradient>
-          <mask id="mm"><rect x="-30" y="-30" width="60" height="60" fill="#fff"/><circle cx="9" cy="-4" r="13" fill="#000"/></mask>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040c20"/><stop offset=".55" stop-color="#12315a"/><stop offset="1" stop-color="#2f6a86"/></linearGradient>
+          <radialGradient id="moonG"><stop offset="0" stop-color="#fff6cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34e8a0" stop-opacity="0"/><stop offset=".5" stop-color="#34e8a0" stop-opacity=".5"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></linearGradient>
+          <mask id="mm"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><circle cx="12" cy="-6" r="19" fill="#000"/></mask>
         </defs>
-        <rect width="400" height="300" fill="url(#sky)"/>
-        <g fill="#fff">
-          <circle class="twinkle" cx="40" cy="40" r="1.6"/><circle class="twinkle" cx="110" cy="22" r="1.2" style="animation-delay:.4s"/>
-          <circle class="twinkle" cx="190" cy="52" r="1.5" style="animation-delay:.8s"/><circle class="twinkle" cx="300" cy="30" r="1.6" style="animation-delay:.2s"/>
-          <circle class="twinkle" cx="360" cy="76" r="1.2" style="animation-delay:.6s"/><circle class="twinkle" cx="70" cy="96" r="1.1" style="animation-delay:1s"/>
-          <circle class="twinkle" cx="250" cy="90" r="1.1" style="animation-delay:.3s"/>
+        <rect width="400" height="310" fill="url(#sky)"/>
+        <path d="M-20 110C60 40 140 120 220 60C290 10 340 60 420 30V80C340 110 290 60 220 110C140 160 60 90 -20 150Z" fill="url(#aur)" style="filter:blur(10px)"/>
+        <g fill="#fff"><circle class="tw" cx="36" cy="40" r="1.6"/><circle class="tw" cx="104" cy="70" r="1.2" style="animation-delay:.4s"/><circle class="tw" cx="170" cy="30" r="1.5" style="animation-delay:.8s"/><circle class="tw" cx="250" cy="82" r="1.2" style="animation-delay:.2s"/><circle class="tw" cx="370" cy="110" r="1.3" style="animation-delay:.6s"/><circle class="tw" cx="60" cy="120" r="1" style="animation-delay:1s"/><circle class="tw" cx="210" cy="20" r="1.2" style="animation-delay:.3s"/></g>
+        <circle cx="318" cy="66" r="52" fill="url(#moonG)"/><g transform="translate(318 66)"><circle r="26" fill="#fff3c4" mask="url(#mm)"/></g>
+        <g class="sleigh"><g transform="translate(0 56)">
+          <path d="M0 0h28c0 10-5 15-13 15H4C-1 15-3 7 0 0Z" fill="#d62839" stroke="#ffd0a8" stroke-width=".8"/>
+          <path d="M-5 19C6 24 26 24 33 16" stroke="#f4c95d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M-2 -2C-4 -12 8 -14 12 -6Z" fill="#9a6a3a"/><circle cx="12" cy="-6" r="5.5" fill="#ffd7b5"/><path d="M6 -9C7 -19 16 -19 17 -9Z" fill="#d62839"/><path d="M7 -3Q12 4 17 -3" fill="#fff"/><circle cx="18" cy="-17" r="2.2" fill="#fff"/>
+          <path d="M33 8H96" stroke="#f4c95d" stroke-width="1"/>
+          <g fill="#a0652e"><ellipse cx="50" cy="5" rx="10" ry="5"/><ellipse cx="74" cy="5" rx="10" ry="5"/><ellipse cx="98" cy="5" rx="10" ry="5"/></g>
+          <g stroke="#e8c98a" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M104 -2L102 -12M104 -6L110 -10M80 -2L78 -12M80 -6L86 -10M56 -2L54 -12M56 -6L62 -10"/></g>
+          <circle cx="108" cy="2" r="2.8" fill="#ff2d2d" style="filter:drop-shadow(0 0 4px #f00)"/>
+          <g fill="#fff" opacity=".8"><circle class="tw" cx="-12" cy="6" r="1.4"/><circle class="tw" cx="-26" cy="12" r="1.1"/><circle class="tw" cx="-40" cy="4" r="1.3"/></g>
+        </g></g>
+        <path d="M0 214C60 188 120 196 190 214C250 230 330 196 400 208V310H0Z" fill="#cfe3f3"/>
+        <use href="#pine" x="-6" y="130" width="62" height="93" style="filter:brightness(.8)"/><use href="#pine" x="40" y="148" width="44" height="66" style="filter:brightness(.7)"/>
+        <use href="#pine" x="350" y="124" width="64" height="96" style="filter:brightness(.8)"/><use href="#pine" x="318" y="150" width="42" height="63" style="filter:brightness(.7)"/>
+        <g transform="translate(112 150)">
+          <rect x="52" y="-14" width="14" height="30" fill="#7a3b25"/><path d="M49 -14H69V-19H49Z" fill="#fff"/>
+          <circle class="smoke" cx="59" cy="-24" r="5" fill="#dfe9f3"/><circle class="smoke" cx="59" cy="-24" r="5" fill="#dfe9f3" style="animation-delay:2s"/>
+          <rect x="0" y="26" width="104" height="52" fill="#8c4a2b"/><path d="M0 26L52 -4L104 26Z" fill="#3d1d12"/><path d="M-6 28L52 -8L110 28Q96 22 82 26Q66 18 52 24Q38 18 22 26Q8 22 -6 28Z" fill="#fff"/>
+          <rect x="12" y="40" width="22" height="20" rx="2" fill="#ffd45e" style="filter:drop-shadow(0 0 8px #ffb81c)"/><path d="M23 40V60M12 50H34" stroke="#7a3b25" stroke-width="2"/>
+          <rect x="70" y="40" width="22" height="20" rx="2" fill="#ffd45e" style="filter:drop-shadow(0 0 8px #ffb81c)"/><path d="M81 40V60M70 50H92" stroke="#7a3b25" stroke-width="2"/>
+          <rect x="43" y="46" width="18" height="32" rx="9 9 0 0" fill="#5a2a18"/><circle cx="57" cy="64" r="1.5" fill="#ffd45e"/>
+          <path d="M-2 78H106" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <g transform="translate(332 58)"><circle r="17" fill="#fff3c4" mask="url(#mm)"/></g>
-        <g class="sleigh">
-          <g transform="translate(0 70) scale(1.1)" fill="#0a1a2e">
-            <path d="M0 0h26c0 9-4 13-12 13H4C0 13-2 6 0 0Z" fill="#d62839"/>
-            <path d="M-4 16C6 20 24 20 30 14" stroke="#f4c95d" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <circle cx="9" cy="-6" r="5" fill="#ffd7b5"/><path d="M4 -8C5 -16 13 -16 14 -8Z" fill="#d62839"/>
-            <path d="M30 6H86" stroke="#f4c95d" stroke-width="1"/>
-            <ellipse cx="46" cy="4" rx="9" ry="4.5" fill="#a0652e"/><ellipse cx="68" cy="4" rx="9" ry="4.5" fill="#a0652e"/><ellipse cx="90" cy="4" rx="9" ry="4.5" fill="#a0652e"/>
-            <circle cx="98" cy="2" r="2.2" fill="#ff2d2d"/>
-          </g>
-        </g>
-        <path d="M0 232C70 206 150 206 210 224C280 242 340 214 400 222V300H0Z" fill="url(#hill)"/>
-        <path d="M0 256C90 236 170 250 250 246C320 242 360 250 400 248V300H0Z" fill="#e6f0fa"/>
-        <rect x="196" y="232" width="9" height="16" fill="#6b3b1e"/>
-        <path d="M200 120L162 188H238Z" fill="url(#tr)"/><path d="M200 154L150 224H250Z" fill="url(#tr)"/><path d="M200 98L176 142H224Z" fill="url(#tr)"/>
-        <path d="M186 130Q200 124 214 130M168 178Q200 168 232 178M158 216Q200 202 242 216" stroke="#e9c46a" stroke-width="1.1" fill="none"/>
-        <g>
-          <circle class="twinkle" cx="196" cy="130" r="3" fill="#ff4d4d"/><circle class="twinkle" cx="206" cy="132" r="3" fill="#ffd45e" style="animation-delay:.3s"/>
-          <circle class="twinkle" cx="180" cy="176" r="3.2" fill="#5cc8ff" style="animation-delay:.5s"/><circle class="twinkle" cx="200" cy="172" r="3.2" fill="#ff8ad8" style="animation-delay:.1s"/><circle class="twinkle" cx="222" cy="176" r="3.2" fill="#7dffa0" style="animation-delay:.7s"/>
-          <circle class="twinkle" cx="166" cy="212" r="3.4" fill="#ffd45e" style="animation-delay:.2s"/><circle class="twinkle" cx="190" cy="206" r="3.4" fill="#ff4d4d" style="animation-delay:.6s"/><circle class="twinkle" cx="212" cy="206" r="3.4" fill="#5cc8ff" style="animation-delay:.4s"/><circle class="twinkle" cx="236" cy="212" r="3.4" fill="#7dffa0" style="animation-delay:.9s"/>
-        </g>
-        <path d="M200 76L203.4 87H215L205.6 93.6L209 104.5L200 98L191 104.5L194.4 93.6L185 87H196.6Z" fill="#ffd45e" stroke="#fff3b0" stroke-width=".6"/>
-        <g><rect x="120" y="240" width="26" height="20" rx="2" fill="#d62839"/><rect x="130" y="240" width="5" height="20" fill="#f4c95d"/><rect x="120" y="248" width="26" height="4" fill="#f4c95d"/></g>
-        <g><rect x="258" y="244" width="22" height="16" rx="2" fill="#2d8fd6"/><rect x="267" y="244" width="4" height="16" fill="#fff"/><rect x="258" y="250" width="22" height="3.5" fill="#fff"/></g>
+        <path d="M0 262C80 244 170 258 250 252C320 246 370 256 400 252V310H0Z" fill="url(#gs)"/>
+        <use href="#snowman" x="36" y="212" width="44" height="70"/>
+        <use href="#gift" x="296" y="252" width="30" height="30" style="color:#d62839"/><use href="#gift" x="322" y="258" width="24" height="24" style="color:#2d8fd6"/><use href="#gift" x="276" y="262" width="20" height="20" style="color:#1f9d55"/>
+        <g stroke="#f4c95d" stroke-width="1.2"><path d="M70 0V16M150 0V30M250 0V12M340 0V26"/></g>
+        <g class="swing"><use href="#bauble" x="57" y="14" width="26" height="34" style="color:#d62839"/></g>
+        <g class="swing" style="animation-delay:.7s"><use href="#bauble" x="137" y="28" width="26" height="34" style="color:#2d8fd6"/></g>
+        <g class="swing" style="animation-delay:1.4s"><use href="#bauble" x="237" y="10" width="26" height="34" style="color:#f4c95d"/></g>
+        <g class="swing" style="animation-delay:.3s"><use href="#bauble" x="327" y="24" width="26" height="34" style="color:#1f9d55"/></g>
       </svg>
     </div>
 
     <div class="body">
+      <svg class="holly"><use href="#holly"/></svg>
       <div class="kicker">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.6L3 21z"/><path d="M9 10c.5 2 2 3.6 4.6 4.6l1.2-1.3-1.9-1-.8.7c-.8-.4-1.4-1-1.8-1.8l.7-.8-1-1.9L9 10z"/></svg>
         Pairing WhatsApp
@@ -181,31 +203,32 @@
           <span class="plus">+</span>
           <input id="numberInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="221XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif">
         </div>
-        <button id="getCodeBtn" type="button">🎁 Générer mon code</button>
+        <button id="getCodeBtn" type="button"><svg viewBox="0 0 40 40" style="color:#fff"><use href="#gift"/></svg>Générer mon code</button>
       </div>
 
       <div class="code" id="codeBox">— — — —</div>
       <button id="copyBtn" class="ghost hidden" type="button">Copier le code</button>
 
       <p class="hint" id="hint">Entre ton numéro avec l'indicatif, sans + ni espaces. Puis ouvre WhatsApp → Paramètres → Appareils connectés → Connecter un appareil → « Connecter avec un numéro de téléphone », et saisis le code.</p>
-      <div class="notice" id="infoNotice">🎅 En te connectant, ton <b>Info WhatsApp</b> devient « MINI PÈRE NOËL-MD connecté ». Tu peux la remettre comme avant avec la commande <b>.infobot off</b>.</div>
+      <div class="notice" id="infoNotice">En te connectant, ton <b>Info WhatsApp</b> devient « MINI PÈRE NOËL-MD connecté ». Tu peux la remettre comme avant avec la commande <b>.infobot off</b>.</div>
 
       <div class="stats">
-        <div class="stat"><b id="sessionsCount">0</b><span>SESSIONS</span></div>
-        <div class="stat g"><b id="connectedCount">0</b><span>CONNECTÉES</span></div>
+        <div class="stat"><svg viewBox="0 0 30 40" style="color:#d62839"><use href="#bauble"/></svg><div><b id="sessionsCount">0</b><span>SESSIONS</span></div></div>
+        <div class="stat"><svg viewBox="0 0 30 40" style="color:#1f9d55"><use href="#bauble"/></svg><div><b id="connectedCount">0</b><span>CONNECTÉES</span></div></div>
       </div>
+      <div class="cane" aria-hidden="true"></div>
     </div>
   </section>
 
   <nav class="links" aria-label="Liens">
-    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">💬 Communauté</a>
-    <a href="https://whatsapp.com/channel/0029Vb9NnyeDeONEqD5ldt1f" target="_blank" rel="noopener">📡 Chaîne Noël</a>
-    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">📡 Chaîne 2</a>
-    <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">📢 Telegram 1</a>
-    <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">📢 Telegram 2</a>
+    <a href="https://chat.whatsapp.com/GGDSi98CcXkFcQN5j5EFEj" target="_blank" rel="noopener">Communauté</a>
+    <a href="https://whatsapp.com/channel/0029Vb9NnyeDeONEqD5ldt1f" target="_blank" rel="noopener">Chaîne Noël</a>
+    <a href="https://whatsapp.com/channel/0029VbEPmMnGOj9t27GNfx0N" target="_blank" rel="noopener">Chaîne 2</a>
+    <a href="https://t.me/+g3lf6BENxbo0MWRk" target="_blank" rel="noopener">Telegram 1</a>
+    <a href="https://t.me/+nVlSnjK2GVljNjhk" target="_blank" rel="noopener">Telegram 2</a>
   </nav>
-  <button id="installBtn" class="ghost hidden" type="button">📲 Installer l’application</button>
-  <div class="foot">MINI PÈRE NOËL-MD · créé par DEV PAPINO 🎄</div>
+  <button id="installBtn" class="ghost hidden" type="button">Installer l’application</button>
+  <div class="foot">MINI PÈRE NOËL-MD · créé par DEV PAPINO</div>
 </main>
 
 <div class="sheet" id="installSheet" role="dialog" aria-label="Installer l’application">
@@ -218,7 +241,7 @@
   </div>
   <div class="help" id="sheetHelp"></div>
   <div class="acts">
-    <button id="sheetInstall" type="button">📲 Installer</button>
+    <button id="sheetInstall" type="button">Installer</button>
     <button id="sheetLater" class="later" type="button">Plus tard</button>
   </div>
 </div>
@@ -357,6 +380,22 @@ window.addEventListener('appinstalled', () => installBtn.classList.add('hidden')
   });
   later.addEventListener('click', () => close(3));
   window.addEventListener('appinstalled', () => close(365));
+})();
+
+// guirlande lumineuse sous l'en-tête
+(function(){
+  const g = document.getElementById('garland');
+  function draw(){
+    const w = innerWidth, step = 30, cols = ['#ff4d4d','#ffd45e','#5cc8ff','#7dffa0','#ff8ad8'];
+    let d = 'M0 2', b = '';
+    for (let i = 0; i <= w/step + 1; i++) {
+      const x = i*step, y = 4 + 12*Math.sin(Math.PI*((i%4)+.5)/4);
+      d += ` L${x} ${y-2}`;
+      b += `<b style="left:${x}px;top:${y}px;--c:${cols[i%5]};--dl:${(i*.27)%2}s"></b>`;
+    }
+    g.innerHTML = `<svg viewBox="0 0 ${w} 30" preserveAspectRatio="none"><path d="${d}"/></svg>` + b;
+  }
+  draw(); addEventListener('resize', draw);
 })();
 </script>
 </body>
