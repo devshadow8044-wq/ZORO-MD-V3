@@ -1,5 +1,5 @@
 // MINI PÈRE NOËL-MD — service worker (installation + page disponible hors ligne)
-const CACHE = 'papino-noel-v4';
+const CACHE = 'papino-noel-v5';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
