@@ -49,7 +49,7 @@
   .wrap{position:relative;z-index:1;width:100%;max-width:460px;padding:62px 18px 36px;}
   .rose-big{text-align:center;font-size:54px;filter:drop-shadow(0 6px 22px rgba(255,217,122,.55));animation:float 4s ease-in-out infinite;}
   @keyframes float{50%{transform:translateY(-6px);}}
-  h1{font-family:'Playfair Display',serif;font-style:italic;text-align:center;font-size:34px;line-height:1.1;margin-top:6px;
+  h1{font-family:'Playfair Display',serif;font-style:italic;text-align:center;font-size:clamp(22px,7.4vw,34px);white-space:nowrap;line-height:1.1;margin-top:6px;
      background:linear-gradient(90deg,#fff,var(--gold) 45%,#ff9a8f);-webkit-background-clip:text;background-clip:text;color:transparent;
      letter-spacing:.5px;}
   .by{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 26px;letter-spacing:.4px;}
@@ -85,6 +85,23 @@
   .count b{font-size:16px;color:#fff;}
   .hidden{display:none;}
   .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
+
+  /* message « Installer l'application / créer un raccourci » */
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(14,48,32,.97),rgba(5,20,12,.99));border:1px solid var(--border);border-bottom:0;
+    border-radius:22px 22px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.55);transform:translateY(110%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s linear .5s;max-width:520px;margin:0 auto;}
+  .sheet.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1);}
+  .sheet .row{display:flex;gap:14px;align-items:center;}
+  .sheet img{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.45);}
+  .sheet h3{font-size:16px;font-weight:700;color:var(--text);line-height:1.25;}
+  .sheet p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px;}
+  .sheet .help{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,217,122,.08);border:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.6;}
+  .sheet .help.on{display:block;}
+  .sheet .acts{display:flex;gap:10px;margin-top:14px;}
+  .sheet .acts button{margin:0;padding:12px 10px;font-size:15px;}
+  .sheet .later{background:transparent;border:1px solid var(--border);color:var(--muted);box-shadow:none;}
+  @media (prefers-reduced-motion:reduce){.sheet,.sheet.show{transition:none;}}
   .notice{margin-top:14px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,217,122,.07);color:var(--muted);font-size:12.5px;line-height:1.55;}
   .notice b{color:var(--gold);font-weight:600;}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -175,6 +192,21 @@
   #sleigh{visibility:hidden;filter:drop-shadow(0 0 5px rgba(255,235,170,.55));}
   .spark{animation:twinkle .9s ease-in-out infinite alternate;}
   .nose{filter:drop-shadow(0 0 3px #ff2d2d);}
+
+  /* message « Télécharger l'application » */
+  .apkbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:12px;
+    max-width:520px;margin:0 auto;padding:12px 12px 12px 14px;border-radius:18px;border:1px solid var(--border);
+    background:rgba(8,28,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(0,0,0,.55);}
+  .apkbar.show{display:flex;animation:apkIn .55s cubic-bezier(.2,.9,.3,1.2) both;}
+  @keyframes apkIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .apkbar img{width:44px;height:44px;border-radius:11px;flex:none;}
+  .apkbar .t{flex:1;min-width:0;line-height:1.35;}
+  .apkbar .t b{display:block;font-size:14px;color:var(--text);}
+  .apkbar .t span{font-size:12px;color:var(--muted);}
+  .apkbar .go{flex:none;display:inline-block;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13.5px;color:#fff;text-decoration:none;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#e63946,#9d0208);box-shadow:0 6px 18px rgba(230,57,70,.4), inset 0 1px 0 rgba(255,255,255,.28);}
+  .apkbar .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0;}
+  @media (prefers-reduced-motion:reduce){.apkbar.show{animation:none;}}
 
   .wrap{transition:opacity .7s ease .15s, transform .7s ease .15s;}
   body.intro .wrap{opacity:0;transform:translateY(14px);}
@@ -366,6 +398,29 @@
   <div class="foot">MINI PÈRE NOËL-MD · DEV PAPINO 🎄</div>
 </div>
 
+<div class="apkbar" id="apkBar" role="region" aria-label="Télécharger l’application">
+  <img src="/icons/icon-192.png" alt="" width="44" height="44">
+  <div class="t"><b>Télécharge l’application</b><span>MINI PÈRE NOËL-MD sur ton téléphone 🎄</span></div>
+  <a class="go" id="apkGo" href="#" download>Télécharger</a>
+  <button class="x" id="apkClose" type="button" aria-label="Fermer">✕</button>
+</div>
+
+
+<div class="sheet" id="installSheet" role="dialog" aria-label="Installer l’application">
+  <div class="row">
+    <img src="/icons/icon-192.png" alt="" width="56" height="56">
+    <div>
+      <h3>Installer MINI PÈRE NOËL-MD</h3>
+      <p>Ajoute l’application sur ton écran d’accueil pour l’ouvrir en un tap, en plein écran.</p>
+    </div>
+  </div>
+  <div class="help" id="sheetHelp"></div>
+  <div class="acts">
+    <button id="sheetInstall" type="button">📲 Installer</button>
+    <button id="sheetLater" class="later" type="button">Plus tard</button>
+  </div>
+</div>
+
 <script>
 const statusTag = document.getElementById('statusTag');
 const codeBox = document.getElementById('codeBox');
@@ -465,6 +520,7 @@ input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
     splash.classList.add('leave');
     document.body.classList.remove('intro');
     wrap.inert = false;
+    if (window.__afterIntro) setTimeout(window.__afterIntro, 2200);
     setTimeout(() => splash.remove(), 900);
   }
   splash.addEventListener('click', enter);
@@ -526,6 +582,67 @@ window.addEventListener('appinstalled', () => installBtn.classList.add('hidden')
     box.innerHTML = `<svg viewBox="0 0 ${w} 44" preserveAspectRatio="none"><path d="${d}"/></svg>` + html;
   }
   lights(); window.addEventListener('resize', lights);
+})();
+
+// ───────── Message « Télécharger l'application » (APK) ─────────
+(function(){
+  // ➜ Mets ici le lien de ton APK, par exemple '/mini-pere-noel-md.apk' (fichier à la racine du site).
+  // Tant que c'est vide, le message propose l'installation de l'application (PWA) quand le téléphone le permet.
+  const APK_URL = '';
+
+  const bar = document.getElementById('apkBar'), go = document.getElementById('apkGo'), close = document.getElementById('apkClose');
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  let hiddenUntil = 0; try { hiddenUntil = Number(localStorage.getItem('apkHide') || 0); } catch (_) {}
+  if (!isAndroid || installed || Date.now() < hiddenUntil) return;
+
+  if (APK_URL) { go.href = APK_URL; go.setAttribute('download', ''); go.textContent = 'Télécharger'; }
+  else { go.href = '#'; go.removeAttribute('download'); go.textContent = 'Installer'; go.addEventListener('click', e => { e.preventDefault(); if (typeof installBtn !== 'undefined') installBtn.click(); }); }
+
+  const canShow = () => APK_URL || (typeof installEvt !== 'undefined' && installEvt);
+  const timer = setInterval(() => {
+    if (document.body.classList.contains('intro')) return;       // on attend la fin de l'intro
+    if (!canShow()) return;
+    clearInterval(timer);
+    setTimeout(() => bar.classList.add('show'), 1500);
+  }, 600);
+  setTimeout(() => clearInterval(timer), 60000);
+
+  close.addEventListener('click', () => {
+    bar.classList.remove('show');
+    try { localStorage.setItem('apkHide', String(Date.now() + 3 * 864e5)); } catch (_) {}   // on ne le remontre pas pendant 3 jours
+  });
+  window.addEventListener('appinstalled', () => bar.classList.remove('show'));
+})();
+
+// ───────── Message « Installer l'application » (après l'intro) ─────────
+(function(){
+  const sheet = document.getElementById('installSheet'), help = document.getElementById('sheetHelp');
+  const inst = document.getElementById('sheetInstall'), later = document.getElementById('sheetLater');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let hiddenUntil = 0;
+  try { hiddenUntil = Number(localStorage.getItem('installSheetUntil') || 0); } catch (_) {}
+  const close = (days) => {
+    sheet.classList.remove('show');
+    try { localStorage.setItem('installSheetUntil', String(Date.now() + days * 86400e3)); } catch (_) {}
+  };
+  window.__afterIntro = () => { if (!standalone && Date.now() > hiddenUntil) sheet.classList.add('show'); };
+  inst.addEventListener('click', async () => {
+    if (installEvt) {                                   // Chrome / Android : installation directe
+      installEvt.prompt();
+      const r = await installEvt.userChoice.catch(() => null);
+      installEvt = null;
+      if (r && r.outcome === 'accepted') return close(365);
+      return close(1);
+    }
+    help.innerHTML = ios
+      ? '1. Touche le bouton <b>Partager</b> de Safari<br>2. Choisis <b>Sur l’écran d’accueil</b><br>3. Touche <b>Ajouter</b>'
+      : '1. Ouvre le menu <b>⋮</b> de ton navigateur<br>2. Touche <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>)<br>3. Confirme avec <b>Installer</b>';
+    help.classList.add('on');
+  });
+  later.addEventListener('click', () => close(3));
+  window.addEventListener('appinstalled', () => close(365));
 })();
 </script>
 </body>
