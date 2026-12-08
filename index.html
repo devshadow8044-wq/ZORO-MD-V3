@@ -119,21 +119,28 @@
   .hidden{display:none;}
   .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
 
-  /* message « Installer l'application / créer un raccourci » */
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
-    background:linear-gradient(180deg,rgba(14,48,32,.97),rgba(5,20,12,.99));border:1px solid var(--border);border-bottom:0;
-    border-radius:22px 22px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.55);transform:translateY(110%);visibility:hidden;
-    transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s linear .5s;max-width:520px;margin:0 auto;}
+  /* message « Installer l'application / Ajouter à l'écran d'accueil » */
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:520px;margin:0 auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,#fffaf0,#fff1d8);color:#2b1a12;border:2px solid #e6c36a;border-bottom:0;border-radius:24px 24px 0 0;
+    box-shadow:0 -14px 44px rgba(40,0,5,.6);transform:translateY(110%);visibility:hidden;
+    transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s linear .5s;}
   .sheet.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1);}
-  .sheet .row{display:flex;gap:14px;align-items:center;}
-  .sheet img{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.45);}
-  .sheet h3{font-size:16px;font-weight:700;color:var(--text);line-height:1.25;}
-  .sheet p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:3px;}
-  .sheet .help{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,217,122,.08);border:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.6;}
+  .sheet .x{position:absolute;right:12px;top:12px;width:32px;height:32px;margin:0;padding:0;border-radius:50%;border:1px solid #e6c36a;background:#fff;
+    color:#9d0208;font-size:20px;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:none;cursor:pointer;}
+  .sheet h3{font-family:'Playfair Display',serif;font-weight:800;font-size:19px;text-align:center;color:#0f5a30;padding:0 38px;line-height:1.25;}
+  .sheet .opts{margin-top:16px;border:1px solid #e6c36a;border-radius:18px;background:#fff;overflow:hidden;}
+  .sheet .opt{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:14px 14px;border:0;border-radius:0;background:transparent;box-shadow:none;
+    text-align:left;color:#2b1a12;font-size:15px;cursor:pointer;}
+  .sheet .opt + .opt{border-top:1px solid #f0dfb4;}
+  .sheet .opt .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(135deg,#2fbf71,#0f6b3a);box-shadow:0 4px 10px rgba(15,107,58,.35);}
+  .sheet .opt:nth-child(2) .ic{background:linear-gradient(135deg,#ff5a5f,#a50f19);box-shadow:0 4px 10px rgba(165,15,25,.35);}
+  .sheet .opt b{display:block;font-weight:700;font-size:15.5px;}
+  .sheet .opt small{display:block;font-weight:500;color:#7a6252;font-size:12.5px;line-height:1.35;margin-top:2px;}
+  .sheet .opt .go{margin-left:auto;color:#b08a3a;font-size:22px;}
+  .sheet .help{display:none;margin-top:12px;padding:11px 13px;border-radius:14px;background:#fff1c9;border:1px solid #e6c36a;font-size:13.5px;color:#5a3d10;line-height:1.7;}
   .sheet .help.on{display:block;}
-  .sheet .acts{display:flex;gap:10px;margin-top:14px;}
-  .sheet .acts button{margin:0;padding:12px 10px;font-size:15px;}
-  .sheet .later{background:transparent;border:1px solid var(--border);color:var(--muted);box-shadow:none;}
+  .sheet .help b{color:#9d0208;}
   @media (prefers-reduced-motion:reduce){.sheet,.sheet.show{transition:none;}}
   .notice{margin-top:14px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,217,122,.07);color:var(--muted);font-size:12.5px;line-height:1.55;}
   .notice b{color:var(--gold);font-weight:600;}
@@ -532,18 +539,21 @@
 </div>
 
 <div class="sheet" id="installSheet" role="dialog" aria-label="Installer l’application">
-  <div class="row">
-    <img src="/icons/icon-192.png" alt="" width="56" height="56">
-    <div>
-      <h3>Installer MINI PÈRE NOËL-MD</h3>
-      <p>Ajoute l’application sur ton écran d’accueil pour l’ouvrir en un tap, en plein écran.</p>
-    </div>
+  <button class="x" id="sheetX" type="button" aria-label="Fermer">×</button>
+  <h3>Installer et ajouter à l’écran d’accueil</h3>
+  <div class="opts">
+    <button class="opt" id="optInstall" type="button">
+      <span class="ic">📲</span>
+      <span><b>Installer</b><small>Ouvre MINI PÈRE NOËL-MD comme une vraie application</small></span>
+      <span class="go">›</span>
+    </button>
+    <button class="opt" id="optShortcut" type="button">
+      <span class="ic">🏠</span>
+      <span><b>Ajouter à l’écran d’accueil</b><small>Crée un raccourci vers le site</small></span>
+      <span class="go">›</span>
+    </button>
   </div>
   <div class="help" id="sheetHelp"></div>
-  <div class="acts">
-    <button id="sheetInstall" type="button">📲 Installer</button>
-    <button id="sheetLater" class="later" type="button">Plus tard</button>
-  </div>
 </div>
 
 <script>
@@ -748,34 +758,34 @@ window.addEventListener('appinstalled', () => installBtn.classList.add('hidden')
   window.addEventListener('appinstalled', () => bar.classList.remove('show'));
 })();
 
-// ───────── Message « Installer l'application » (après l'intro) ─────────
+// ───────── Message « Installer / Ajouter à l'écran d'accueil » (après l'intro) ─────────
 (function(){
   const sheet = document.getElementById('installSheet'), help = document.getElementById('sheetHelp');
-  const inst = document.getElementById('sheetInstall'), later = document.getElementById('sheetLater');
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  let hiddenUntil = 0;
-  try { hiddenUntil = Number(localStorage.getItem('installSheetUntil') || 0); } catch (_) {}
-  const close = (days) => {
-    sheet.classList.remove('show');
-    try { localStorage.setItem('installSheetUntil', String(Date.now() + days * 86400e3)); } catch (_) {}
-  };
-  window.__afterIntro = () => { if (!standalone && Date.now() > hiddenUntil) sheet.classList.add('show'); };
-  inst.addEventListener('click', async () => {
-    if (installEvt) {                                   // Chrome / Android : installation directe
+  let closed = false;
+  try { closed = sessionStorage.getItem('installSheetClosed') === '1'; } catch (_) {}
+  const close = () => { sheet.classList.remove('show'); try { sessionStorage.setItem('installSheetClosed', '1'); } catch (_) {} };
+  window.__afterIntro = () => { if (!standalone && !closed) sheet.classList.add('show'); };
+  const steps = (title, list) => { help.innerHTML = '<b>' + title + '</b><br>' + list.map((t, i) => (i + 1) + '. ' + t).join('<br>'); help.classList.add('on'); };
+
+  document.getElementById('sheetX').addEventListener('click', close);
+  document.getElementById('optInstall').addEventListener('click', async () => {
+    if (installEvt) {                                     // Chrome / Android : installation directe
       installEvt.prompt();
       const r = await installEvt.userChoice.catch(() => null);
       installEvt = null;
-      if (r && r.outcome === 'accepted') return close(365);
-      return close(1);
+      if (r && r.outcome === 'accepted') close();
+      return;
     }
-    help.innerHTML = ios
-      ? '1. Touche le bouton <b>Partager</b> de Safari<br>2. Choisis <b>Sur l’écran d’accueil</b><br>3. Touche <b>Ajouter</b>'
-      : '1. Ouvre le menu <b>⋮</b> de ton navigateur<br>2. Touche <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>)<br>3. Confirme avec <b>Installer</b>';
-    help.classList.add('on');
+    if (ios) steps('Sur iPhone :', ['Touche <b>Partager</b> dans Safari', 'Choisis <b>Sur l’écran d’accueil</b>', 'Touche <b>Ajouter</b>']);
+    else steps('Dans ton navigateur :', ['Ouvre le menu <b>⋮</b>', 'Touche <b>Installer l’application</b>', 'Confirme avec <b>Installer</b>']);
   });
-  later.addEventListener('click', () => close(3));
-  window.addEventListener('appinstalled', () => close(365));
+  document.getElementById('optShortcut').addEventListener('click', () => {
+    if (ios) steps('Ajouter à l’écran d’accueil :', ['Touche <b>Partager</b> dans Safari', 'Choisis <b>Sur l’écran d’accueil</b>', 'Touche <b>Ajouter</b>']);
+    else steps('Ajouter à l’écran d’accueil :', ['Ouvre le menu <b>⋮</b> du navigateur', 'Touche <b>Ajouter à l’écran d’accueil</b>', 'Choisis <b>Créer un raccourci</b>, puis <b>Ajouter</b>']);
+  });
+  window.addEventListener('appinstalled', close);
 })();
 </script>
 </body>
