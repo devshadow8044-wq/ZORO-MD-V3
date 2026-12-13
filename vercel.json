@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "http://145.239.65.118:20010/api/:path*"
+      "destination": "http://145.239.69.111:20217/api/:path*"
     }
   ],
   "headers": [
