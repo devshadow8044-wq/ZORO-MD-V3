@@ -1,779 +1,174 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MINI PÈRE NOËL-MD | Pairing</title>
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0d0b0d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PÈRE NOËL MD">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Connect your WhatsApp to RIZO X AMAN-MD Bot with a secure pairing code.">
+<title>RIZO X AMAN-MD Bot · Pair Code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg1:#04120c; --bg2:#0b2a1c; --card:rgba(255,255,255,.07);
-    --rose:#e63946; --rose2:#ff8a80; --deep:#9d0208; --gold:#ffd97a;
-    --text:#fff8ee; --muted:#bfd8c9; --border:rgba(255,217,122,.32);
-    color-scheme: dark;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{min-height:100%;}
-  html{background:#09080a;}
-  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px 360px at 12% 0%,rgba(230,57,70,.30),transparent 70%),radial-gradient(520px 380px at 100% 100%,rgba(31,157,85,.24),transparent 70%);}
-  body{
-    font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text);
-    background:linear-gradient(180deg,#0d0b0d 0%,#09080a 100%) fixed;
-    min-height:100vh; min-height:100svh; display:flex; justify-content:center; align-items:flex-start; overflow-x:hidden;
-    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-  }
-  /* neige */
-  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
-  .splash .snow{position:absolute;z-index:0;}
-  .snow i{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.85;filter:blur(.3px);animation:snowfall linear infinite;}
-  @keyframes snowfall{to{transform:translate3d(var(--dx,30px),108vh,0);}}
-  .emblem,.title,.by-intro,.skip{position:relative;z-index:1;}
-  .skip{position:absolute;}
-
-  /* guirlande lumineuse */
-  .lights{position:fixed;top:calc(env(safe-area-inset-top,0px) + 80px);left:0;right:0;height:44px;pointer-events:none;z-index:3;}
-  .lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-  .lights path{fill:none;stroke:#3a0a10;stroke-width:1.8;}
-  .lights b{position:absolute;width:9px;height:12px;margin:-2px 0 0 -4.5px;border-radius:50% 50% 55% 55%;background:var(--c);
-    box-shadow:0 0 10px 2px var(--c);animation:bulb 1.8s ease-in-out infinite alternate;animation-delay:var(--dl);}
-  @keyframes bulb{from{opacity:.4;}to{opacity:1;}}
-  @media (prefers-reduced-motion:reduce){.snow i,.lights b{animation:none;}}
-
-  .wrap{position:relative;z-index:1;width:100%;max-width:520px;}
-  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 10px;
-    background:rgba(11,8,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,217,122,.35);}
-  .avatar{position:relative;width:42px;height:42px;flex:none;}
-  .avatar img{width:42px;height:42px;border-radius:50%;display:block;box-shadow:0 0 0 2px #ffd97a,0 0 14px rgba(255,217,122,.4);background:#0b2a1c;}
-  .avatar .hat{position:absolute;left:-5px;top:-16px;width:44px;height:27px;transform:rotate(-14deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
-  .top .nm{font-family:'Playfair Display',serif;font-weight:800;font-size:14px;letter-spacing:1.8px;white-space:nowrap;color:#fff;line-height:1.2;}
-  .top .nm small{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#d9b9a8;margin-top:2px;}
-  .pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;
-    background:rgba(18,72,46,.6);border:1px solid rgba(60,220,140,.4);color:#4be3a0;}
-  .pill i{width:8px;height:8px;border-radius:50%;background:#2fe39a;box-shadow:0 0 9px #2fe39a;}
-  .pill.off{background:rgba(90,20,24,.55);border-color:rgba(255,110,110,.45);color:#ff8f8f;}
-  .pill.off i{background:#ff6b6b;box-shadow:0 0 9px #ff6b6b;}
-  .page{padding:14px 14px 22px;}
-
-  .panel{border:1px solid rgba(255,217,122,.4);border-radius:24px;overflow:hidden;background:#130f11;color:#fff;box-shadow:0 18px 46px rgba(0,0,0,.6);}
-  .hero{position:relative;height:200px;overflow:hidden;background:#0b1f4d;}
-  .hero svg{position:absolute;inset:0;width:100%;height:100%;}
-  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to bottom,rgba(19,15,17,0),#130f11 94%);}
-  .hero .snow{position:absolute;inset:0;z-index:2;}
-  .pbody{position:relative;z-index:3;padding:0 20px 20px;margin-top:-12px;}
-  .eyebrow-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  .eyebrow{font-size:11px;letter-spacing:3.4px;text-transform:uppercase;color:#4be3a0;font-weight:700;}
-  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(255,217,122,.1);border:1px solid rgba(255,217,122,.4);color:#ffd97a;}
-  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(16px,5vw,22px);line-height:1.15;margin-top:10px;color:#fff;
-    text-transform:uppercase;letter-spacing:.3px;display:flex;align-items:center;gap:9px;white-space:nowrap;}
-  h1 svg{flex:none;color:#ffd97a;width:1em;height:1em;}
-  .sub{color:#cdbbb2;font-size:13.5px;line-height:1.5;margin-top:6px;}
-  .field{margin-top:14px;padding:8px;border:2px solid #1f9d55;border-radius:18px;background:rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s;}
-  .field:focus-within{border-color:#e63946;box-shadow:0 0 0 4px rgba(230,57,70,.2);}
-  .field .row{display:flex;align-items:center;gap:10px;padding:2px 10px;}
-  .field .plus{color:#ffd97a;font-size:21px;font-weight:700;}
-  .field input{margin:0;border:0;background:transparent;padding:10px 4px;text-align:left;letter-spacing:2.4px;font-size:18px;color:#fff;box-shadow:none;}
-  .field input::placeholder{color:#7d6f69;}
-  .field input:focus{box-shadow:none;border:0;}
-  .field button{margin:8px 0 0;padding:13px;}
-  .field button.ghost{background:transparent;border:2px solid #1f9d55;color:#4be3a0;box-shadow:none;}
-  .field .code{margin:6px 0 0;text-align:center;font-size:26px;background:linear-gradient(90deg,#ffd97a,#ff6b73 55%,#4be3a0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;}
-  .panel .hint{color:#a89890;font-size:12px;line-height:1.55;margin-top:12px;}
-  .stats{display:flex;gap:34px;margin-top:16px;}
-  .stat{padding-left:12px;border-left:4px solid #e63946;}
-  .stat.green{border-left-color:#1f9d55;}
-  .stat b{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:800;line-height:1;color:#ff6b73;}
-  .stat.green b{color:#4be3a0;}
-  .stat span{display:block;margin-top:5px;font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:#a89890;font-weight:600;}
-  .foot{text-align:center;color:#8f817a;font-size:11.5px;margin-top:14px;}
-  input{
-    width:100%;margin-top:0;padding:15px 16px;border-radius:14px;border:1px solid var(--border);
-    background:rgba(0,0,0,.28);color:var(--text);font:500 17px 'Poppins',sans-serif;text-align:center;letter-spacing:1.5px;
-  }
-  input::placeholder{color:#86a894;letter-spacing:1px;}
-  input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(230,57,70,.25);}
-  .code{
-    font-family:'Playfair Display',serif;font-size:36px;font-weight:800;letter-spacing:5px;margin:22px 0 6px;word-break:break-all;
-    background:linear-gradient(90deg,#fff,var(--rose2));-webkit-background-clip:text;background-clip:text;color:transparent;
-    text-shadow:0 0 30px rgba(230,57,70,.45);
-  }
-  button{
-    width:100%;padding:15px;border:none;border-radius:14px;color:#fff;font:600 15px 'Poppins',sans-serif;cursor:pointer;margin-top:14px;
-    background:linear-gradient(135deg,#e63946,#9d0208);box-shadow:0 8px 24px rgba(230,57,70,.45), inset 0 1px 0 rgba(255,255,255,.28);
-    transition:transform .15s, box-shadow .15s;
-  }
-  button:active{transform:scale(.98);}
-  button:disabled{opacity:.6;cursor:default;}
-  button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);box-shadow:none;margin-top:10px;padding:11px;font-size:13px;color:#fff;}
-  .count{margin-top:12px;font-size:13px;color:var(--gold);letter-spacing:.3px;}
-  .count b{font-size:16px;color:#fff;}
-  .hidden{display:none;}
-  .hint{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6;}
-
-  /* message « Installer l'application / Ajouter à l'écran d'accueil » */
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:520px;margin:0 auto;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));
-    background:linear-gradient(180deg,#1b1315,#0f0b0c);color:#fff;border:1px solid rgba(255,217,122,.45);border-bottom:0;border-radius:24px 24px 0 0;
-    box-shadow:0 -14px 44px rgba(0,0,0,.7);transform:translateY(110%);visibility:hidden;
-    transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s linear .5s;}
-  .sheet.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1);}
-  .sheet .x{position:absolute;right:12px;top:12px;width:32px;height:32px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,217,122,.45);background:rgba(255,255,255,.06);
-    color:#ffd97a;font-size:20px;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:none;cursor:pointer;}
-  .sheet h3{font-family:'Playfair Display',serif;font-weight:800;font-size:18px;text-align:center;color:#ffd97a;padding:0 38px;line-height:1.25;}
-  .sheet .opts{margin-top:16px;border:1px solid rgba(255,217,122,.3);border-radius:18px;background:rgba(255,255,255,.04);overflow:hidden;}
-  .sheet .opt{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:13px 14px;border:0;border-radius:0;background:transparent;box-shadow:none;
-    text-align:left;color:#fff;font-size:15px;font-weight:500;cursor:pointer;}
-  .sheet .opt + .opt{border-top:1px solid rgba(255,217,122,.2);}
-  .sheet .opt .ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;
-    background:linear-gradient(135deg,#2fbf71,#0f6b3a);box-shadow:0 4px 10px rgba(15,107,58,.4);}
-  .sheet .opt:nth-child(2) .ic{background:linear-gradient(135deg,#ff5a5f,#a50f19);box-shadow:0 4px 10px rgba(165,15,25,.4);}
-  .sheet .opt b{display:block;font-weight:700;font-size:15.5px;}
-  .sheet .opt small{display:block;font-weight:500;color:#b8a79e;font-size:12.5px;line-height:1.35;margin-top:2px;}
-  .sheet .opt .go{margin-left:auto;color:#ffd97a;font-size:22px;}
-  .sheet .help{display:none;margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(255,217,122,.08);border:1px solid rgba(255,217,122,.3);font-size:13.5px;color:#f1e6dd;line-height:1.7;}
-  .sheet .help.on{display:block;}
-  .sheet .help b{color:#ffd97a;}
-  @media (prefers-reduced-motion:reduce){.sheet,.sheet.show{transition:none;}}
-  .notice{margin-top:14px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,217,122,.07);color:var(--muted);font-size:12.5px;line-height:1.55;}
-  .notice b{color:var(--gold);font-weight:600;}
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .links a:first-child{grid-column:1/-1;}
-  .links a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px 14px 26px;border-radius:14px;text-decoration:none;
-    color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 8px 18px rgba(60,0,6,.4),inset 0 1px 0 rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.25);
-    transition:transform .15s;}
-  .links a::before{content:'';position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 1px rgba(0,0,0,.4);}
-  .links a:hover{transform:translateY(-2px);}
-  .links a:nth-child(1){background:linear-gradient(135deg,#2fbf71,#0f6b3a);}
-  .links a:nth-child(2){background:linear-gradient(135deg,#ff5a5f,#a50f19);}
-  .links a:nth-child(3){background:linear-gradient(135deg,#f6c445,#c27b0a);}
-  .links a:nth-child(4){background:linear-gradient(135deg,#4aa8ff,#1b5fb0);}
-  .links a:nth-child(5){background:linear-gradient(135deg,#b06be8,#6a2fa8);}
-  .foot{text-align:center;color:#ffe9ec;font-size:12px;margin-top:22px;}
-
-  /* ───────── INTRO : la rose se dessine, puis le nom s'écrit ───────── */
-  body.intro{overflow:hidden;}
-  .splash{
-    position:fixed;inset:0;z-index:100;cursor:pointer;-webkit-tap-highlight-color:transparent;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-    background:radial-gradient(900px 620px at 50% 36%, #123f2a 0%, #071b12 52%, #030c08 100%);
-    transition:opacity .75s ease, transform .75s ease, visibility 0s linear .75s;
-  }
-  .splash.leave{opacity:0;transform:scale(1.045);visibility:hidden;pointer-events:none;}
-  .splash:focus-visible{outline:2px solid var(--rose2);outline-offset:-6px;}
-
-  .emblem{position:relative;width:min(74vw,330px);aspect-ratio:240/260;}
-  .emblem svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-  .glow{
-    position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,217,122,.45) 0%,rgba(255,217,122,.12) 42%,transparent 70%);
-    opacity:0;filter:blur(6px);
-  }
-  .ring{fill:rgba(190,225,255,.05);stroke:rgba(200,230,255,.42);stroke-width:1;}
-  .shine{fill:none;stroke:rgba(255,255,255,.35);stroke-width:2.2;stroke-linecap:round;opacity:0;}
-  .p{stroke:rgba(255,255,255,.5);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;}
-  .p.tier{stroke:#a6f5c9;}
-  .p.trunk{stroke:#e0b48a;}
-  .p.ground{stroke:#fff;stroke-width:1.2;}
-  .cap{fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.96;}
-  .wire{fill:none;stroke:#e9c46a;stroke-width:1.1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
-  .pop{transform:scale(0);transform-box:fill-box;transform-origin:center;}
-  .bulb{filter:drop-shadow(0 0 3px var(--c));}
-  .starwrap{filter:drop-shadow(0 0 7px rgba(255,214,102,.95));}
-
-  .title{width:min(90vw,390px);margin-top:clamp(10px,3vh,26px);overflow:visible;}
-  .title text{
-    font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:800;font-size:30px;
-    fill:transparent;stroke:#ffe08a;stroke-width:.9;stroke-linejoin:round;
-    stroke-dasharray:900;stroke-dashoffset:900;
-  }
-  .by-intro{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.4px;opacity:0;}
-  .by-intro b{color:var(--gold);font-weight:600;}
-
-  .skip{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom,0px));text-align:center;}
-  .skip .bar{display:block;width:min(74vw,350px);height:2px;margin:0 auto 14px;background:rgba(255,217,122,.18);overflow:hidden;border-radius:2px;}
-  .skip .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));transform:scaleX(0);transform-origin:left;}
-  .skip span{font-size:13px;color:rgba(191,216,201,.75);letter-spacing:.5px;}
-
-  /* chorégraphie : tout démarre quand .go est posé (polices chargées) */
-  .go .ring{animation:ringIn 2.2s ease-out both;}
-  @keyframes ringIn{from{stroke-dasharray:760;stroke-dashoffset:760;}to{stroke-dasharray:760;stroke-dashoffset:0;}}
-  .go .p{animation:draw var(--t,1s) cubic-bezier(.55,.1,.3,1) var(--d,0s) forwards, pfill .9s ease var(--f,2s) forwards;}
-  .go .cap,.go .wire{animation:draw var(--t,1s) cubic-bezier(.55,.1,.3,1) var(--d,0s) forwards;}
-  .go .pop{animation:pop .65s cubic-bezier(.3,1.7,.5,1) var(--d,0s) forwards;}
-  .go .bulb{animation:pop .65s cubic-bezier(.3,1.7,.5,1) var(--d,0s) forwards, twinkle 1.5s ease-in-out calc(var(--d,0s) + .9s) infinite alternate;}
-  .go .starwrap{animation:pop .9s cubic-bezier(.3,1.7,.5,1) var(--d,0s) forwards, starPulse 2s ease-in-out calc(var(--d,0s) + 1s) infinite alternate;}
-  .go .shine{animation:fadeTo 1.2s ease 2.4s forwards;}
-  @keyframes pop{to{transform:scale(1);}}
-  @keyframes twinkle{from{opacity:.45;}to{opacity:1;}}
-  @keyframes starPulse{from{filter:drop-shadow(0 0 4px rgba(255,214,102,.6));}to{filter:drop-shadow(0 0 12px rgba(255,230,140,1));}}
-  @keyframes pfill{to{fill-opacity:1;}}
-  @keyframes draw{to{stroke-dashoffset:0;}}
-  @keyframes fadeTo{to{opacity:1;}}
-  .go .glow{animation:glowIn 2.4s ease 3.4s forwards;}
-  @keyframes glowIn{to{opacity:.9;}}
-  .go .title text{animation:write 2.6s cubic-bezier(.5,.05,.3,1) 4.6s forwards, fillIn .9s ease 7.0s forwards;}
-  @keyframes write{to{stroke-dashoffset:0;}}
-  @keyframes fillIn{to{fill:#fff4d6;stroke:#ffd166;}}
-  .go .by-intro{animation:fadeTo .8s ease 7.6s forwards;}
-  .go .skip .bar i{animation:fillBar 9.2s linear forwards;}
-  @keyframes fillBar{to{transform:scaleX(1);}}
-  .go .skip span{animation:breathe 2.6s ease-in-out infinite;}
-  @keyframes breathe{50%{opacity:.45;}}
-
-  /* ciel : lune + Père Noël et ses rennes qui font le tour au-dessus du sapin */
-  .sky{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);height:42%;pointer-events:none;z-index:2;}
-  .sky svg{width:100%;height:100%;overflow:visible;}
-  .moon{opacity:0;}
-  .go .moon{animation:fadeTo 2s ease 1.2s forwards;}
-  #sleigh{visibility:hidden;filter:drop-shadow(0 0 5px rgba(255,235,170,.55));}
-  .spark{animation:twinkle .9s ease-in-out infinite alternate;}
-  .nose{filter:drop-shadow(0 0 3px #ff2d2d);}
-
-  /* message « Télécharger l'application » */
-  .apkbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:12px;
-    max-width:520px;margin:0 auto;padding:12px 12px 12px 14px;border-radius:18px;border:1px solid var(--border);
-    background:rgba(8,28,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(0,0,0,.55);}
-  .apkbar.show{display:flex;animation:apkIn .55s cubic-bezier(.2,.9,.3,1.2) both;}
-  @keyframes apkIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
-  .apkbar img{width:44px;height:44px;border-radius:11px;flex:none;}
-  .apkbar .t{flex:1;min-width:0;line-height:1.35;}
-  .apkbar .t b{display:block;font-size:14px;color:var(--text);}
-  .apkbar .t span{font-size:12px;color:var(--muted);}
-  .apkbar .go{flex:none;display:inline-block;padding:10px 14px;border-radius:12px;font-weight:600;font-size:13.5px;color:#fff;text-decoration:none;border:0;cursor:pointer;
-    background:linear-gradient(135deg,#e63946,#9d0208);box-shadow:0 6px 18px rgba(230,57,70,.4), inset 0 1px 0 rgba(255,255,255,.28);}
-  .apkbar .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0;}
-  @media (prefers-reduced-motion:reduce){.apkbar.show{animation:none;}}
-
-  .wrap{transition:opacity .7s ease .15s, transform .7s ease .15s;}
-  body.intro .wrap{opacity:0;transform:translateY(14px);}
-
-  @media (prefers-reduced-motion:reduce){
-    .splash *{animation-duration:.01s !important;animation-delay:0s !important;}
-    .splash,.wrap{transition-duration:.01s !important;transition-delay:0s !important;}
-  }
+:root{
+  color-scheme:dark;
+  --bg:#08090d; --panel:rgba(18,20,27,.88); --panel2:#101117;
+  --line:rgba(255,255,255,.09); --line-hot:rgba(255,48,72,.45);
+  --text:#f7f7fa; --muted:#989ba8; --dim:#656977;
+  --red:#ff3048; --red2:#c8102e; --pink:#ff6377; --green:#48e6a0;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;background:var(--bg)}
+body{
+  min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));
+  overflow-x:hidden;position:relative;background:
+  radial-gradient(ellipse at 50% -15%,rgba(255,48,72,.16),transparent 48%),
+  radial-gradient(ellipse at 100% 100%,rgba(200,16,46,.11),transparent 36%),#08090d;
+  color:var(--text);font-family:var(--sans)
+}
+/* subtle technical grid + ambient light */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.23;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.ambient{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(95px);pointer-events:none;z-index:0;opacity:.16;background:var(--red);animation:float 9s ease-in-out infinite alternate}
+.ambient.one{top:8%;left:-150px}.ambient.two{right:-160px;bottom:5%;animation-delay:-4s;opacity:.12}
+@keyframes float{to{transform:translate(45px,35px) scale(1.15)}}
+.card{position:relative;z-index:1;width:100%;max-width:430px;padding:27px 22px 21px;border:1px solid rgba(255,255,255,.105);border-radius:28px;background:linear-gradient(145deg,rgba(23,24,32,.96),rgba(12,13,18,.94));box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 0 1px rgba(255,48,72,.035),inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);overflow:hidden}
+.card:before{content:"";position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),#ff9aa6,transparent);opacity:.8}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;color:var(--dim);font:500 10px var(--mono);letter-spacing:1.7px;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:7px;color:#c5c8d2;letter-spacing:1px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(72,230,160,.75);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px rgba(72,230,160,.3)}}
+.brand{text-align:center;margin-bottom:27px}
+.logo-shell{width:88px;height:88px;margin:0 auto 17px;padding:2px;border-radius:27px;position:relative;background:linear-gradient(145deg,#ff8795,var(--red) 43%,#5b0a19);box-shadow:0 10px 32px rgba(255,48,72,.22);transform:rotate(-4deg)}
+.logo-shell:after{content:"";position:absolute;inset:-6px;border:1px solid rgba(255,48,72,.18);border-radius:31px;animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{50%{transform:scale(1.06);opacity:.45}}
+.logo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:25px;background:#0d0e13;transform:rotate(4deg);font-size:37px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;color:#ff7c8c;font:500 10px var(--mono);letter-spacing:2.8px;text-transform:uppercase}
+.eyebrow:before,.eyebrow:after{content:"";width:20px;height:1px;background:linear-gradient(90deg,transparent,var(--red))}.eyebrow:after{transform:scaleX(-1)}
+h1{font-size:clamp(27px,7vw,33px);font-weight:900;letter-spacing:-1.2px;line-height:1.15}
+h1 span{color:var(--red);text-shadow:0 0 25px rgba(255,48,72,.23)}
+.sub{margin-top:9px;color:var(--muted);font-size:13px;line-height:1.6}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;color:#aeb1bd;font-size:11px}
+.secure-note svg{color:var(--green);flex-shrink:0}
+.form-area{padding:17px;border:1px solid var(--line);border-radius:20px;background:rgba(0,0,0,.19)}
+.label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+label{font-size:12px;font-weight:800;color:#e5e6ec;letter-spacing:.2px}.country-hint{font:10px var(--mono);color:var(--dim)}
+.field{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid rgba(255,255,255,.11);border-radius:14px;background:#0a0b10;transition:border-color .2s,box-shadow .2s,background .2s}
+.field:focus-within{border-color:var(--red);background:#0e0c12;box-shadow:0 0 0 4px rgba(255,48,72,.09),0 0 22px rgba(255,48,72,.06)}
+.plus{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:rgba(255,48,72,.12);color:#ff7787;font:500 17px var(--mono)}
+#number{width:100%;min-width:0;padding:15px 0;border:0;outline:0;background:transparent;color:var(--text);font:500 16px var(--mono);letter-spacing:.6px}
+#number::placeholder{color:#535663;font-size:14px}
+.hint{margin:9px 2px 0;color:var(--dim);font-size:11px;line-height:1.5}
+.btn{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:16px;border:1px solid rgba(255,130,145,.35);border-radius:14px;overflow:hidden;cursor:pointer;color:#fff;background:linear-gradient(105deg,#d80e2d,#ff3048 52%,#d91939);box-shadow:0 10px 28px rgba(255,25,60,.19),inset 0 1px 0 rgba(255,255,255,.18);font:800 14px var(--sans);letter-spacing:.2px;transition:transform .18s,filter .18s,box-shadow .18s}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.18) 48%,transparent 75%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover:before{transform:translateX(120%)}.btn:hover{filter:brightness(1.08);box-shadow:0 13px 34px rgba(255,25,60,.26)}.btn:active{transform:scale(.985)}.btn:disabled{filter:saturate(.45);cursor:wait;box-shadow:none}.btn:focus-visible,.copy:focus-visible{outline:3px solid #ff9ba7;outline-offset:3px}
+.btn-icon{font-size:17px}.spin{width:17px;height:17px;border:2px solid rgba(255,255,255,.35);border-top-color:white;border-radius:50%;display:none;animation:rotate .7s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.btn.loading .spin{display:block}.btn.loading .btn-icon{display:none}
+#result{display:none;margin-top:18px}#result.show{display:block;animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result-label{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:9px;color:var(--muted);font:500 10px var(--mono);letter-spacing:2px;text-transform:uppercase}.result-label:before,.result-label:after{content:"";height:1px;flex:1;background:var(--line)}
+.codeRing{padding:1px;border-radius:17px;background:linear-gradient(120deg,#ff9aa7,var(--red),#6f1424,var(--red));background-size:200% 200%;animation:borderFlow 4s ease infinite}@keyframes borderFlow{50%{background-position:100% 100%}}
+.codeBox{min-height:76px;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 12px;border-radius:16px;background:#0b0c11;text-align:center;color:#fff;font:500 29px var(--mono);letter-spacing:3px;overflow-wrap:anywhere}
+.codeBox.err{font:700 13px var(--sans);letter-spacing:0;color:#ff8290;line-height:1.6}.codeBox.wait{font:600 13px var(--sans);letter-spacing:0;color:var(--muted)}
+.copy{display:none;width:100%;margin-top:10px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;cursor:pointer;background:rgba(255,255,255,.035);color:#e9eaf0;font:700 12px var(--sans);transition:background .2s,border-color .2s,color .2s}.copy.show{display:block}.copy:hover{border-color:var(--line-hot);background:rgba(255,48,72,.06)}.copy.done{border-color:rgba(72,230,160,.45);color:var(--green)}
+.steps{display:none;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.steps.show{display:block;animation:pop .3s ease-out}.steps h2{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:800}.steps h2 span{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;background:rgba(255,48,72,.12);color:#ff7a8a}.steps ol{padding-left:23px;color:var(--muted);font-size:11px;line-height:1.85}.steps li{padding-left:3px}.steps li::marker{color:#ff6478;font-family:var(--mono);font-weight:500}.steps em{font-style:normal;color:#f0f0f4;font-weight:700}
+.footer{margin-top:20px;text-align:center}.footer-line{height:1px;margin-bottom:15px;background:linear-gradient(90deg,transparent,var(--line),transparent)}.footer-brand{color:#f2f2f6;font-size:11px;font-weight:900;letter-spacing:1.8px}.footer-brand span{color:var(--red)}.footer-sub{margin-top:5px;color:var(--dim);font:10px var(--mono);letter-spacing:.7px}.footer-badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 9px;border:1px solid rgba(255,255,255,.07);border-radius:99px;color:#8c909d;font-size:9px;letter-spacing:.4px}.footer-badge i{width:5px;height:5px;border-radius:50%;background:var(--green)}
+@media(max-width:360px){.card{padding:22px 16px 18px;border-radius:23px}.form-area{padding:13px}.topline{margin-bottom:23px}.codeBox{font-size:25px;letter-spacing:2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<div class="splash" id="splash" role="button" tabindex="0" aria-label="Touche l’écran pour entrer dans MINI PÈRE NOËL-MD">
-  <div class="snow" data-n="60" aria-hidden="true"></div>
-  <div class="sky" aria-hidden="true">
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMin meet">
-      <defs>
-        <mask id="moonMask"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><circle cx="9" cy="-5" r="15" fill="#000"/></mask>
-        <linearGradient id="gSleigh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#a50f19"/></linearGradient>
-      </defs>
-      <g class="moon" transform="translate(58 64)"><circle r="20" fill="#fff3c4" mask="url(#moonMask)"/><circle r="30" fill="#fff3c4" opacity=".06"/></g>
-      <g id="sleigh">
-        <animateMotion id="sleighMove" path="M-120 200 C 50 20, 350 20, 520 200" dur="6s" begin="indefinite" repeatCount="indefinite" rotate="auto"/>
-        <g transform="scale(1.38)">
-          <g class="spark"><circle cx="-62" cy="-2" r="1.6" fill="#fff6c8"/><circle cx="-76" cy="5" r="1.2" fill="#fff"/><circle cx="-90" cy="-4" r="1.5" fill="#ffe08a"/><circle cx="-104" cy="3" r="1" fill="#fff"/><circle cx="-118" cy="-1" r="1.3" fill="#fff6c8"/></g>
-          <g class="spark" style="animation-delay:.4s"><circle cx="-68" cy="8" r="1" fill="#fff"/><circle cx="-84" cy="-8" r="1.1" fill="#ffe08a"/><circle cx="-98" cy="9" r="1.4" fill="#fff6c8"/><circle cx="-112" cy="-7" r="1" fill="#fff"/></g>
-          <path d="M-8 -2L60 -2" stroke="#e9c46a" stroke-width=".9" fill="none"/>
-          <!-- traîneau -->
-          <path d="M-40 12C-30 15 -12 15 -4 11C0 9 2 5 0 3" stroke="#f1c453" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M-18 9L-18 13M-32 9L-32 13" stroke="#f1c453" stroke-width="1.4"/>
-          <path d="M-40 3C-40 -7 -33 -11 -24 -11L-8 -11C-6 -2 -10 6 -18 9L-36 9C-40 9 -41 6 -40 3Z" fill="url(#gSleigh)" stroke="#ffd0a8" stroke-width=".7"/>
-          <path d="M-39 -1C-30 1 -16 1 -8 -3" stroke="#f1c453" stroke-width="1.3" fill="none"/>
-          <!-- sac de cadeaux -->
-          <path d="M-38 -9C-40 -17 -30 -22 -26 -15C-24 -11 -26 -9 -28 -9Z" fill="#9a6a3a" stroke="#d9a066" stroke-width=".6"/>
-          <circle cx="-34" cy="-18" r="1.6" fill="#ff5a5f"/><circle cx="-30" cy="-14" r="1.3" fill="#5cc8ff"/>
-          <!-- Père Noël -->
-          <path d="M-27 -10C-27 -20 -15 -20 -15 -10Z" fill="#e63946" stroke="#ffb3b8" stroke-width=".5"/>
-          <rect x="-27" y="-12.5" width="12" height="2" fill="#2b1a12"/><rect x="-22.4" y="-12.7" width="2.8" height="2.4" fill="#f1c453"/>
-          <circle cx="-21" cy="-22" r="4" fill="#ffd7b5"/>
-          <path d="M-25 -21C-24 -15 -18 -15 -17 -21C-17 -18 -19 -17 -21 -17C-23 -17 -25 -18 -25 -21Z" fill="#fff"/>
-          <circle cx="-22.4" cy="-22.6" r=".6" fill="#2b1a12"/><circle cx="-19.6" cy="-22.6" r=".6" fill="#2b1a12"/>
-          <path d="M-26 -23.5C-25 -31 -19 -32 -14 -26L-17.5 -24Z" fill="#e63946" stroke="#ffb3b8" stroke-width=".4"/>
-          <path d="M-26.4 -24L-16.6 -24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="-13.4" cy="-26.2" r="2.1" fill="#fff"/>
-          <path d="M-16 -12C-12 -14 -10 -16 -9 -18" stroke="#e63946" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <!-- rennes -->
-          <g transform="translate(14 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.0s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle cx="15.2" cy="-5.6" r="1.1" fill="#3a2418"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g><g transform="translate(36 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.18s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle cx="15.2" cy="-5.6" r="1.1" fill="#3a2418"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g><g transform="translate(58 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.35s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle class="nose" cx="15.2" cy="-5.6" r="1.7" fill="#ff2d2d"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g>
-        </g>
-      </g>
-    </svg>
-  </div>
-  <div class="emblem" aria-hidden="true">
-    <div class="glow"></div>
-    <svg viewBox="0 0 240 260">
-      <defs>
-        <linearGradient id="gT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd488"/><stop offset="1" stop-color="#14864c"/></linearGradient>
-        <linearGradient id="gT2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fbd73"/><stop offset="1" stop-color="#0f7040"/></linearGradient>
-        <linearGradient id="gT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27a862"/><stop offset="1" stop-color="#0a5a34"/></linearGradient>
-        <linearGradient id="gTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3b1e"/><stop offset=".5" stop-color="#a0602f"/><stop offset="1" stop-color="#5a3018"/></linearGradient>
-        <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bcd7ee"/></linearGradient>
-        <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
-        <linearGradient id="gGift1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#b3121b"/></linearGradient>
-        <linearGradient id="gGift2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#1b6fb8"/></linearGradient>
-        <clipPath id="globe"><circle cx="120" cy="130" r="115"/></clipPath>
-      </defs>
-      <circle class="ring" cx="120" cy="130" r="116"/>
-      <g clip-path="url(#globe)">
-        <path class="p ground" pathLength="1" fill="url(#gSnow)" style="--d:.2s;--t:1s;--f:1.2s" d="M4 206C60 214 180 214 236 206L236 262L4 262Z"/>
-      </g>
-      <path class="p trunk" pathLength="1" fill="url(#gTrunk)" style="--d:.7s;--t:.6s;--f:1.3s" d="M114 205L113 224C117 226 123 226 127 224L126 205Z"/>
-      <path class="p tier" pathLength="1" fill="url(#gT3)" style="--d:.9s;--t:1.2s;--f:2.0s" d="M120 104C104 138 70 170 38 200C56 208 72 200 86 205C102 210 138 210 154 205C168 200 184 208 202 200C170 170 136 138 120 104Z"/>
-      <path class="p tier" pathLength="1" fill="url(#gT2)" style="--d:1.5s;--t:1.2s;--f:2.5s" d="M120 68C108 92 84 118 62 148C76 154 90 148 100 152C110 156 130 156 140 152C150 148 164 154 178 148C156 118 132 92 120 68Z"/>
-      <path class="p tier" pathLength="1" fill="url(#gT1)" style="--d:2.1s;--t:1.1s;--f:3.0s" d="M120 40C112 58 98 76 86 100C96 104 104 100 110 102C116 104 124 104 130 102C136 100 144 104 154 100C142 76 128 58 120 40Z"/>
-      <path class="cap" pathLength="1" style="--d:2.7s;--t:.7s" d="M90 100C98 104 104 100 110 102C116 104 124 104 130 102C136 100 142 104 150 100"/>
-      <path class="cap" pathLength="1" style="--d:2.9s;--t:.8s" d="M66 148C78 154 90 148 100 152C110 156 130 156 140 152C150 148 162 154 174 148"/>
-      <path class="cap" pathLength="1" style="--d:3.0s;--t:.9s" d="M42 199C58 207 72 199 86 204C102 209 138 209 154 204C168 199 184 207 198 199"/>
-      <path class="wire" pathLength="1" style="--d:3.10s;--t:.9s" d="M96 92C108 84 132 84 144 92"/>
-      <path class="wire" pathLength="1" style="--d:3.25s;--t:.9s" d="M74 140C100 127 140 127 166 140"/>
-      <path class="wire" pathLength="1" style="--d:3.40s;--t:.9s" d="M52 192C90 172 150 172 188 192"/>
-      <circle class="bulb pop" style="--d:3.50s;--c:#ff4d4d" cx="99.9" cy="92.0" r="2.7" fill="#ff4d4d"/>
-      <circle class="bulb pop" style="--d:3.57s;--c:#ffd45e" cx="110.4" cy="89.0" r="2.7" fill="#ffd45e"/>
-      <circle class="bulb pop" style="--d:3.64s;--c:#5cc8ff" cx="120.0" cy="88.2" r="2.7" fill="#5cc8ff"/>
-      <circle class="bulb pop" style="--d:3.71s;--c:#ff8ad8" cx="129.6" cy="89.0" r="2.7" fill="#ff8ad8"/>
-      <circle class="bulb pop" style="--d:3.78s;--c:#7dffa0" cx="140.1" cy="92.0" r="2.7" fill="#7dffa0"/>
-      <circle class="bulb pop" style="--d:3.85s;--c:#ff4d4d" cx="78.8" cy="140.0" r="2.7" fill="#ff4d4d"/>
-      <circle class="bulb pop" style="--d:3.92s;--c:#ffd45e" cx="92.9" cy="135.5" r="2.7" fill="#ffd45e"/>
-      <circle class="bulb pop" style="--d:3.99s;--c:#5cc8ff" cx="108.2" cy="133.0" r="2.7" fill="#5cc8ff"/>
-      <circle class="bulb pop" style="--d:4.06s;--c:#ff8ad8" cx="120.0" cy="132.4" r="2.7" fill="#ff8ad8"/>
-      <circle class="bulb pop" style="--d:4.13s;--c:#7dffa0" cx="131.8" cy="133.0" r="2.7" fill="#7dffa0"/>
-      <circle class="bulb pop" style="--d:4.20s;--c:#ff4d4d" cx="147.1" cy="135.5" r="2.7" fill="#ff4d4d"/>
-      <circle class="bulb pop" style="--d:4.27s;--c:#ffd45e" cx="161.2" cy="140.0" r="2.7" fill="#ffd45e"/>
-      <circle class="bulb pop" style="--d:4.34s;--c:#5cc8ff" cx="57.9" cy="191.3" r="2.7" fill="#5cc8ff"/>
-      <circle class="bulb pop" style="--d:4.41s;--c:#ff8ad8" cx="74.4" cy="185.3" r="2.7" fill="#ff8ad8"/>
-      <circle class="bulb pop" style="--d:4.48s;--c:#7dffa0" cx="92.4" cy="181.4" r="2.7" fill="#7dffa0"/>
-      <circle class="bulb pop" style="--d:4.55s;--c:#ff4d4d" cx="111.2" cy="179.4" r="2.7" fill="#ff4d4d"/>
-      <circle class="bulb pop" style="--d:4.62s;--c:#ffd45e" cx="128.8" cy="179.4" r="2.7" fill="#ffd45e"/>
-      <circle class="bulb pop" style="--d:4.69s;--c:#5cc8ff" cx="147.6" cy="181.4" r="2.7" fill="#5cc8ff"/>
-      <circle class="bulb pop" style="--d:4.76s;--c:#ff8ad8" cx="165.6" cy="185.3" r="2.7" fill="#ff8ad8"/>
-      <circle class="bulb pop" style="--d:4.83s;--c:#7dffa0" cx="182.1" cy="191.3" r="2.7" fill="#7dffa0"/>
-      <g class="pop" style="--d:3.90s"><circle cx="118" cy="68" r="3.8" fill="#e63946" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="116.8" cy="66.7" r="1.1" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:3.96s"><circle cx="108" cy="88" r="3.6" fill="#4aa8ff" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="106.8" cy="86.8" r="1.0" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.02s"><circle cx="132" cy="84" r="3.6" fill="#ffd45e" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="130.8" cy="82.8" r="1.0" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.08s"><circle cx="96" cy="150" r="4.4" fill="#ffd45e" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="94.6" cy="148.5" r="1.2" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.14s"><circle cx="120" cy="118" r="4.6" fill="#e63946" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="118.5" cy="116.4" r="1.3" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.20s"><circle cx="146" cy="152" r="4.4" fill="#4aa8ff" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="144.6" cy="150.5" r="1.2" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.26s"><circle cx="132" cy="142" r="4.2" fill="#e63946" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="130.7" cy="140.6" r="1.2" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.32s"><circle cx="106" cy="134" r="4" fill="#ff8ad8" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="104.7" cy="132.6" r="1.1" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.38s"><circle cx="66" cy="198" r="5" fill="#e63946" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="64.4" cy="196.3" r="1.4" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.44s"><circle cx="98" cy="186" r="5" fill="#ffd45e" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="96.4" cy="184.3" r="1.4" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.50s"><circle cx="124" cy="178" r="5" fill="#4aa8ff" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="122.4" cy="176.3" r="1.4" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.56s"><circle cx="152" cy="194" r="5" fill="#e63946" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="150.4" cy="192.3" r="1.4" fill="#fff" opacity=".75"/></g>
-      <g class="pop" style="--d:4.62s"><circle cx="176" cy="200" r="4.6" fill="#ffd45e" stroke="rgba(255,255,255,.55)" stroke-width=".6"/><circle cx="174.5" cy="198.4" r="1.3" fill="#fff" opacity=".75"/></g>
-      <ellipse class="pop" style="--d:1.4s" cx="120" cy="223" rx="15" ry="3.6" fill="#fff"/>
-      <g class="gift pop" style="--d:3.6s"><rect x="82" y="209" width="22" height="18" rx="2" fill="url(#gGift1)" stroke="rgba(255,255,255,.5)" stroke-width=".6"/><rect x="91" y="209" width="4" height="18" fill="#ffd45e"/><rect x="82" y="216" width="22" height="3.6" fill="#ffd45e"/><path d="M93 209C88 202 84 207 93 209C102 207 98 202 93 209Z" fill="#ffd45e"/></g>
-      <g class="gift pop" style="--d:3.75s"><rect x="138" y="213" width="19" height="14" rx="2" fill="url(#gGift2)" stroke="rgba(255,255,255,.5)" stroke-width=".6"/><rect x="146" y="213" width="3.4" height="14" fill="#fff"/><rect x="138" y="218" width="19" height="3" fill="#fff"/><path d="M147.7 213C143 207 140 211 147.7 213C155 211 152 207 147.7 213Z" fill="#fff"/></g>
-      <g class="starwrap pop" style="--d:4.2s"><path class="star" d="M120.0 21.0L123.4 30.3L133.3 30.7L125.5 36.8L128.2 46.3L120.0 40.8L111.8 46.3L114.5 36.8L106.7 30.7L116.6 30.3Z" fill="url(#gStar)" stroke="#fff3b0" stroke-width=".8" stroke-linejoin="round"/></g>
-      <path class="shine" d="M40 78C54 44 86 26 120 24" />
-    </svg>
-  </div>
-
-  <svg class="title" viewBox="0 0 360 56" aria-hidden="true">
-    <text id="titleText" x="180" y="40" text-anchor="middle" textLength="344" lengthAdjust="spacing">MINI PÈRE NOËL-MD</text>
-  </svg>
-  <div class="by-intro" aria-hidden="true">🎄 Joyeux Noël · créé par <b>DEV PAPINO</b></div>
-
-  <div class="skip" aria-hidden="true">
-    <span class="bar"><i></i></span>
-    <span>Touche l’écran pour entrer</span>
-  </div>
-</div>
-
-<div class="snow" data-n="46"></div>
-<div class="lights" id="lights" aria-hidden="true"></div>
-
-<div class="wrap">
-  <header class="top">
-    <div class="avatar"><img src="/icons/icon-192.png" alt="" width="44" height="44"><svg class="hat" viewBox="0 0 250 150" aria-hidden="true"><path d="M20 125C40 40 110 -8 190 30C175 55 165 85 170 125Z" fill="#e63946" stroke="#ffb3b8" stroke-width="3"/><path d="M12 125C12 108 30 100 95 106C150 100 190 100 185 125C185 143 150 146 95 143C40 148 12 143 12 125Z" fill="#fff"/><circle cx="200" cy="34" r="20" fill="#fff"/></svg></div>
-    <div class="nm">MINI PÈRE NOËL-MD<small>Édition Noël · DEV PAPINO</small></div>
-    <span class="pill" id="pill"><i></i><span id="pillTxt">En ligne</span></span>
+<div class="ambient one" aria-hidden="true"></div><div class="ambient two" aria-hidden="true"></div>
+<main class="card">
+  <div class="topline"><span>RIZO X AMAN-MD SYSTEMS / 01</span><span class="live"><i class="live-dot"></i> PAIR PORTAL</span></div>
+  <header class="brand">
+    <div class="logo-shell"><div class="logo"><img src="https://files.catbox.moe/9ykuur.jpg" alt="RIZO logo" onerror="this.style.display='none';this.parentElement.textContent='👑'"></div></div>
+    <div class="eyebrow">Secure connection</div>
+    <h1>RIZO X AMAN- <span>Mini Bot</span></h1>
+    <p class="sub">Apna WhatsApp account pair code ke zariye link karein.</p>
+    <div class="secure-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Pair code sirf apne trusted bot session ke liye use karein.</div>
   </header>
-
-  <main class="page">
-    <section class="panel">
-      <div class="hero">
-        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f4d"/><stop offset=".6" stop-color="#1b3f94"/><stop offset="1" stop-color="#3a7fd0"/></linearGradient>
-        <linearGradient id="hT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd488"/><stop offset="1" stop-color="#0f7040"/></linearGradient>
-        <linearGradient id="hT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5a3a"/><stop offset="1" stop-color="#083823"/></linearGradient>
-        <linearGradient id="hStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
-        <linearGradient id="gSleigh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#a50f19"/></linearGradient>
-        <radialGradient id="hAur" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9ad5" stop-opacity=".38"/><stop offset="1" stop-color="#ff9ad5" stop-opacity="0"/></radialGradient>
-        <radialGradient id="hGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd97a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>
-        <mask id="hMoon"><rect x="-40" y="-40" width="80" height="80" fill="#fff"/><circle cx="9" cy="-5" r="15" fill="#000"/></mask>
-      </defs>
-      <rect width="400" height="300" fill="url(#hSky)"/>
-      <ellipse cx="120" cy="70" rx="170" ry="46" fill="url(#hAur)"/><ellipse cx="300" cy="40" rx="150" ry="34" fill="url(#hAur)"/>
-      <circle class="spark" style="animation-delay:0.9s" cx="344" cy="143" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.3s" cx="13" cy="103" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:0.5s" cx="243" cy="66" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.3s" cx="82" cy="120" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.3s" cx="115" cy="23" r="1" fill="#fff"/><circle class="spark" style="animation-delay:0.1s" cx="359" cy="94" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:1.6s" cx="52" cy="12" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.6s" cx="346" cy="138" r="1" fill="#fff"/><circle class="spark" style="animation-delay:0.2s" cx="224" cy="121" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.3s" cx="77" cy="146" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:1.8s" cx="293" cy="49" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.1s" cx="267" cy="29" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:1.2s" cx="350" cy="128" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:1.2s" cx="285" cy="15" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.9s" cx="347" cy="74" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:1.9s" cx="361" cy="106" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.2s" cx="128" cy="93" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.7s" cx="301" cy="136" r="1" fill="#fff"/><circle class="spark" style="animation-delay:0.1s" cx="228" cy="16" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:0.4s" cx="226" cy="19" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:0.4s" cx="318" cy="34" r="1" fill="#fff"/><circle class="spark" style="animation-delay:0.4s" cx="364" cy="78" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:0.9s" cx="263" cy="96" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.0s" cx="196" cy="61" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.6s" cx="251" cy="131" r="1" fill="#fff"/><circle class="spark" style="animation-delay:1.9s" cx="93" cy="126" r="1.2" fill="#fff"/><circle class="spark" style="animation-delay:0.4s" cx="391" cy="64" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:1.9s" cx="182" cy="53" r="1" fill="#fff"/><circle class="spark" style="animation-delay:1.6s" cx="264" cy="18" r="1" fill="#fff"/><circle class="spark" style="animation-delay:1.2s" cx="192" cy="147" r="1" fill="#fff"/><circle class="spark" style="animation-delay:0.0s" cx="173" cy="79" r="0.8" fill="#fff"/><circle class="spark" style="animation-delay:0.5s" cx="277" cy="136" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:1.0s" cx="189" cy="75" r="1.6" fill="#fff"/><circle class="spark" style="animation-delay:1.8s" cx="91" cy="122" r="1.2" fill="#fff"/>
-      <g transform="translate(330 62)"><circle r="46" fill="url(#hGlow)"/><circle r="20" fill="#fff3c4" mask="url(#hMoon)"/></g>
-      <path d="M0 190C60 150 120 170 190 150C260 130 330 160 400 140L400 300L0 300Z" fill="#2b5fb0"/>
-      <path d="M0 215C90 185 170 215 260 190C320 175 370 190 400 180L400 300L0 300Z" fill="#d7e9fa"/>
-      <g transform="translate(58 172) scale(0.5)"><rect x="-7" y="88" width="14" height="16" fill="#6b3b1e"/><path d="M0 -8C-18 28-60 62-88 88C-68 96-52 88-36 94C-18 100 18 100 36 94C52 88 68 96 88 88C60 62 18 28 0 -8Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/><path d="M0 -36C-14 -10-40 14-62 40C-48 46-34 40-20 44C-8 48 8 48 20 44C34 40 48 46 62 40C40 14 14 -10 0 -36Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/><path d="M0 -60C-8 -42-22 -26-34 -4C-24 0-14 -2 0 2C14 -2 24 0 34 -4C22 -26 8 -42 0 -60Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/></g><g transform="translate(352 176) scale(0.55)"><rect x="-7" y="88" width="14" height="16" fill="#6b3b1e"/><path d="M0 -8C-18 28-60 62-88 88C-68 96-52 88-36 94C-18 100 18 100 36 94C52 88 68 96 88 88C60 62 18 28 0 -8Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/><path d="M0 -36C-14 -10-40 14-62 40C-48 46-34 40-20 44C-8 48 8 48 20 44C34 40 48 46 62 40C40 14 14 -10 0 -36Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/><path d="M0 -60C-8 -42-22 -26-34 -4C-24 0-14 -2 0 2C14 -2 24 0 34 -4C22 -26 8 -42 0 -60Z" fill="#12864a" stroke="#3fd488" stroke-width="1"/></g>
-      <circle cx="200" cy="110" r="90" fill="url(#hGlow)" opacity=".5"/>
-      <g transform="translate(200 134) scale(1.0)"><rect x="-7" y="88" width="14" height="16" fill="#6b3b1e"/><path d="M0 -8C-18 28-60 62-88 88C-68 96-52 88-36 94C-18 100 18 100 36 94C52 88 68 96 88 88C60 62 18 28 0 -8Z" fill="url(#hT1)" stroke="#7be3a8" stroke-width="1"/><path d="M0 -36C-14 -10-40 14-62 40C-48 46-34 40-20 44C-8 48 8 48 20 44C34 40 48 46 62 40C40 14 14 -10 0 -36Z" fill="url(#hT1)" stroke="#7be3a8" stroke-width="1"/><path d="M0 -60C-8 -42-22 -26-34 -4C-24 0-14 -2 0 2C14 -2 24 0 34 -4C22 -26 8 -42 0 -60Z" fill="url(#hT1)" stroke="#7be3a8" stroke-width="1"/><circle class="spark" style="animation-delay:0.00s" cx="-14" cy="-14" r="3" fill="#ff4d4d"/><circle class="spark" style="animation-delay:0.23s" cx="10" cy="-24" r="3" fill="#ffd45e"/><circle class="spark" style="animation-delay:0.46s" cx="0" cy="-2" r="3" fill="#5cc8ff"/><circle class="spark" style="animation-delay:0.69s" cx="-26" cy="22" r="3" fill="#ff8ad8"/><circle class="spark" style="animation-delay:0.92s" cx="8" cy="14" r="3" fill="#7dffa0"/><circle class="spark" style="animation-delay:1.15s" cx="30" cy="24" r="3" fill="#ff4d4d"/><circle class="spark" style="animation-delay:1.38s" cx="-8" cy="38" r="3" fill="#ffd45e"/><circle class="spark" style="animation-delay:0.01s" cx="-46" cy="70" r="3" fill="#5cc8ff"/><circle class="spark" style="animation-delay:0.24s" cx="-20" cy="64" r="3" fill="#ff8ad8"/><circle class="spark" style="animation-delay:0.47s" cx="14" cy="62" r="3" fill="#7dffa0"/><circle class="spark" style="animation-delay:0.70s" cx="44" cy="70" r="3" fill="#ff4d4d"/><circle class="spark" style="animation-delay:0.93s" cx="66" cy="80" r="3" fill="#ffd45e"/><circle class="spark" style="animation-delay:1.16s" cx="-66" cy="80" r="3" fill="#5cc8ff"/><circle class="spark" style="animation-delay:1.39s" cx="0" cy="82" r="3" fill="#ff8ad8"/><path d="M-32 -2C-12 8 12 8 32 -2M-58 38C-30 56 30 56 58 38M-84 86C-44 108 44 108 84 86" fill="none" stroke="#e9c46a" stroke-width="1.2" opacity=".9"/><path d="M0 -62l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="url(#hStar)" transform="translate(0 -6)"/></g>
-      <path d="M0 240C100 218 220 252 400 226L400 300L0 300Z" fill="#e9f3fb"/>
-      <g>
-        <animateMotion path="M-90 120C 70 -20, 330 -20, 490 120" dur="11s" repeatCount="indefinite" rotate="auto"/>
-        <g transform="scale(.95)">
-          <g class="spark"><circle cx="-62" cy="-2" r="1.6" fill="#fff6c8"/><circle cx="-76" cy="5" r="1.2" fill="#fff"/><circle cx="-90" cy="-4" r="1.5" fill="#ffe08a"/><circle cx="-104" cy="3" r="1" fill="#fff"/><circle cx="-118" cy="-1" r="1.3" fill="#fff6c8"/></g>
-          <g class="spark" style="animation-delay:.4s"><circle cx="-68" cy="8" r="1" fill="#fff"/><circle cx="-84" cy="-8" r="1.1" fill="#ffe08a"/><circle cx="-98" cy="9" r="1.4" fill="#fff6c8"/><circle cx="-112" cy="-7" r="1" fill="#fff"/></g>
-          <path d="M-8 -2L60 -2" stroke="#e9c46a" stroke-width=".9" fill="none"/>
-          <!-- traîneau -->
-          <path d="M-40 12C-30 15 -12 15 -4 11C0 9 2 5 0 3" stroke="#f1c453" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M-18 9L-18 13M-32 9L-32 13" stroke="#f1c453" stroke-width="1.4"/>
-          <path d="M-40 3C-40 -7 -33 -11 -24 -11L-8 -11C-6 -2 -10 6 -18 9L-36 9C-40 9 -41 6 -40 3Z" fill="url(#gSleigh2)" stroke="#ffd0a8" stroke-width=".7"/>
-          <path d="M-39 -1C-30 1 -16 1 -8 -3" stroke="#f1c453" stroke-width="1.3" fill="none"/>
-          <!-- sac de cadeaux -->
-          <path d="M-38 -9C-40 -17 -30 -22 -26 -15C-24 -11 -26 -9 -28 -9Z" fill="#9a6a3a" stroke="#d9a066" stroke-width=".6"/>
-          <circle cx="-34" cy="-18" r="1.6" fill="#ff5a5f"/><circle cx="-30" cy="-14" r="1.3" fill="#5cc8ff"/>
-          <!-- Père Noël -->
-          <path d="M-27 -10C-27 -20 -15 -20 -15 -10Z" fill="#e63946" stroke="#ffb3b8" stroke-width=".5"/>
-          <rect x="-27" y="-12.5" width="12" height="2" fill="#2b1a12"/><rect x="-22.4" y="-12.7" width="2.8" height="2.4" fill="#f1c453"/>
-          <circle cx="-21" cy="-22" r="4" fill="#ffd7b5"/>
-          <path d="M-25 -21C-24 -15 -18 -15 -17 -21C-17 -18 -19 -17 -21 -17C-23 -17 -25 -18 -25 -21Z" fill="#fff"/>
-          <circle cx="-22.4" cy="-22.6" r=".6" fill="#2b1a12"/><circle cx="-19.6" cy="-22.6" r=".6" fill="#2b1a12"/>
-          <path d="M-26 -23.5C-25 -31 -19 -32 -14 -26L-17.5 -24Z" fill="#e63946" stroke="#ffb3b8" stroke-width=".4"/>
-          <path d="M-26.4 -24L-16.6 -24" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="-13.4" cy="-26.2" r="2.1" fill="#fff"/>
-          <path d="M-16 -12C-12 -14 -10 -16 -9 -18" stroke="#e63946" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <!-- rennes -->
-          <g transform="translate(14 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.0s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle cx="15.2" cy="-5.6" r="1.1" fill="#3a2418"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g><g transform="translate(36 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.18s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle cx="15.2" cy="-5.6" r="1.1" fill="#3a2418"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g><g transform="translate(58 0)"><g>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" dur=".55s" begin="0.35s" repeatCount="indefinite"/>
-          <path d="M-9 -1 C-12 -4 -13 -6 -11 -7" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M-6 3L-9 11M-2 3.5L-4 11.5M4 3.5L6 11M8 3L11 10" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <ellipse cx="0" cy="-1" rx="10.5" ry="5" fill="#a0652e"/><ellipse cx="1" cy="1" rx="7.5" ry="2.4" fill="#d9a066" opacity=".75"/>
-          <path d="M7 -3 C10 -7 11 -9 12 -9" stroke="#a0652e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="13" cy="-7" rx="4.2" ry="3.1" fill="#a0652e"/><ellipse cx="16" cy="-5.8" rx="2.2" ry="1.7" fill="#c98c4e"/>
-          <circle class="nose" cx="15.2" cy="-5.6" r="1.7" fill="#ff2d2d"/><circle cx="12.6" cy="-8" r=".7" fill="#1a0f08"/>
-          <path d="M11.5 -9.5L9.5 -15M10.5 -12.3L7.6 -13.6M12.5 -9.8L15 -15.2M13.6 -12.6L16.8 -14" stroke="#e8c98a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        </g></g>
-        </g>
-      </g>
-    </svg>
-        <div class="snow" data-n="26" aria-hidden="true"></div>
-      </div>
-      <div class="pbody">
-        <div class="eyebrow-row"><span class="eyebrow">Pairing WhatsApp</span><span class="tag" id="statusTag">Prêt</span></div>
-        <h1><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.6L3 21z"/><path d="M9 10c.5 2 2 3.6 4.6 4.6l1.2-1.3-1.9-1-.8.7c-.8-.4-1.4-1-1.8-1.8l.7-.8-1-1.9L9 10z"/></svg><span>Connecte ton WhatsApp</span></h1>
-        <p class="sub">Entre ton numéro pour recevoir ton code.</p>
-
-        <div class="field">
-          <div class="row"><span class="plus">+</span><input id="numberInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="221XXXXXXXXX" aria-label="Numéro WhatsApp avec indicatif"></div>
-          <div class="code" id="codeBox">— — — —</div>
-          <button id="getCodeBtn">🎁 Générer mon code</button>
-          <button id="copyBtn" class="ghost hidden">Copier le code</button>
-        </div>
-        <div class="hint" id="hint">Puis WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone, et saisis le code.</div>
-
-        <div class="stats">
-          <div class="stat red"><b id="sessionsCount">0</b><span>Sessions</span></div>
-          <div class="stat green"><b id="connectedCount">0</b><span>Connectées</span></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="foot">MINI PÈRE NOËL-MD · DEV PAPINO 🎄</div>
-  </main>
-</div>
-
-<div class="sheet" id="installSheet" role="dialog" aria-label="Installer l’application">
-  <button class="x" id="sheetX" type="button" aria-label="Fermer">×</button>
-  <h3>Installer et ajouter à l’écran d’accueil</h3>
-  <div class="opts">
-    <button class="opt" id="optInstall" type="button">
-      <span class="ic">📲</span>
-      <span><b>Installer</b><small>Ouvre MINI PÈRE NOËL-MD comme une vraie application</small></span>
-      <span class="go">›</span>
-    </button>
-    <button class="opt" id="optShortcut" type="button">
-      <span class="ic">🏠</span>
-      <span><b>Ajouter à l’écran d’accueil</b><small>Crée un raccourci vers le site</small></span>
-      <span class="go">›</span>
-    </button>
-  </div>
-  <div class="help" id="sheetHelp"></div>
-</div>
-
+  <section class="form-area">
+    <div class="label-row"><label for="number">WhatsApp number</label><span class="country-hint">COUNTRY CODE INCLUDED</span></div>
+    <div class="field"><span class="plus" aria-hidden="true">+</span><input id="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="923XXXXXXXXX" maxlength="18" aria-describedby="numberHint"></div>
+    <p class="hint" id="numberHint">Country code ke saath number likhein — plus sign ya spaces ki zaroorat nahi.</p>
+    <button class="btn" id="go" type="button"><span class="spin" aria-hidden="true"></span><span class="btn-icon" aria-hidden="true">↗</span><span id="goText">Generate Pair Code</span></button>
+  </section>
+  <section id="result" aria-live="polite" aria-atomic="true">
+    <div class="result-label">Your pairing code</div>
+    <div class="codeRing"><div class="codeBox" id="codeBox">----</div></div>
+    <button class="copy" id="copyBtn" type="button">▣ &nbsp; Copy pairing code</button>
+  </section>
+  <section class="steps" id="steps">
+    <h2><span>✓</span> WhatsApp par link kaise karein</h2>
+    <ol><li>WhatsApp kholein aur <em>Linked devices</em> mein jaayein.</li><li><em>Link a device</em> par tap karein.</li><li><em>Link with phone number instead</em> choose karke code enter karein.</li></ol>
+  </section>
+  <footer class="footer"><div class="footer-line"></div><div class="footer-brand">RIZO X AMAN- <span>MINI</span> BOT</div><div class="footer-sub">PAIRING PORTAL · MOBILE OPTIMIZED</div><div class="footer-badge"><i></i> Connection request handled by your bot server</div></footer>
+</main>
 <script>
-const statusTag = document.getElementById('statusTag');
-const codeBox = document.getElementById('codeBox');
-const hint = document.getElementById('hint');
-const btn = document.getElementById('getCodeBtn');
-const copyBtn = document.getElementById('copyBtn');
-const input = document.getElementById('numberInput');
-let pollTimer = null, lastCode = '';
-const sessionsCount = document.getElementById('sessionsCount');
-
-// Nombre de sessions : ne baisse jamais (un utilisateur déconnecté reste compté « connecté »)
-const pill = document.getElementById('pill'), pillTxt = document.getElementById('pillTxt'), connectedCount = document.getElementById('connectedCount');
-const setPill = (ok) => { pill.classList.toggle('off', !ok); pillTxt.textContent = ok ? 'En ligne' : 'Hors ligne'; };
-async function loadSessions(){
-  try{
-    const r = await fetch('/api/sessions');
-    const d = await r.json();
-    if (typeof d.count === 'number') sessionsCount.textContent = d.count;
-    setPill(true);
-  } catch(e){ setPill(false); }
-  try{
-    const r2 = await fetch('/api/active');
-    const d2 = await r2.json();
-    if (typeof d2.count === 'number') connectedCount.textContent = d2.count;
-  } catch(e){}
+const $ = id => document.getElementById(id);
+const input = $('number'), go = $('go'), goText = $('goText');
+const result = $('result'), codeBox = $('codeBox'), copyBtn = $('copyBtn'), steps = $('steps');
+let currentCode = '';
+const messages = {
+  already_connected: 'Yeh number pehle se connected hai.',
+  connection_in_progress: 'Connection chal raha hai, thodi der ruk kar dobara try karein.',
+  reconnecting: 'Is number ka session pehle se hai, reconnect ho raha hai.'
+};
+function show(text, cls) {
+  result.classList.add('show');
+  codeBox.className = 'codeBox' + (cls ? ' ' + cls : '');
+  codeBox.textContent = text;
+  copyBtn.classList.remove('show');
+  steps.classList.remove('show');
+  currentCode = '';
 }
-loadSessions();
-setInterval(loadSessions, 15000);
-
-function watch(number){
-  clearInterval(pollTimer);
-  pollTimer = setInterval(async () => {
-    try{
-      const r = await fetch('/api/status?number=' + encodeURIComponent(number));
-      const d = await r.json();
-      if (d.isConnected) {
-        clearInterval(pollTimer);
-        statusTag.textContent = '🟢 Connecté' + (d.sessionNumber ? ' · session #' + d.sessionNumber : '');
-        codeBox.textContent = '✓';
-        copyBtn.classList.add('hidden');
-        hint.textContent = 'MINI PÈRE NOËL-MD est connecté. Envoie .menu sur WhatsApp.';
-        loadSessions();
-      }
-    } catch(e){}
-  }, 5000);
+function setBusy(b) {
+  go.disabled = b;
+  go.classList.toggle('loading', b);
+  goText.textContent = b ? 'Generating secure code...' : 'Generate Pair Code';
 }
-
-async function getCode(){
-  const number = input.value.replace(/[^0-9]/g, '');
-  if (number.length < 8 || number.length > 15) {
-    statusTag.textContent = '⚠️ Numéro invalide';
-    hint.textContent = 'Entre ton numéro avec l’indicatif, sans + ni espaces (ex : 221755545742).';
-    return;
-  }
-  btn.disabled = true;
-  statusTag.textContent = '⏳ Préparation…';
-  copyBtn.classList.add('hidden');
-  try{
-    const r = await fetch('/api/code?number=' + encodeURIComponent(number));
-    const d = await r.json();
-    if (d.status === 'already_connected') {
-      statusTag.textContent = '🟢 Connecté';
-      codeBox.textContent = '✓';
-      hint.textContent = 'Ce numéro est déjà connecté à MINI PÈRE NOËL-MD.';
-    } else if (d.code) {
-      lastCode = d.code;
-      statusTag.textContent = '🎄 En attente de connexion';
-      codeBox.textContent = d.code;
-      copyBtn.classList.remove('hidden');
-      hint.textContent = 'Saisis ce code dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone.';
-      watch(number);
-    } else {
-      statusTag.textContent = '🔴 Erreur';
-      hint.textContent = d.message || d.error || 'Réessaie dans un instant.';
-    }
-  } catch(e){
-    statusTag.textContent = '🔴 Hors ligne';
-    hint.textContent = 'Impossible de joindre le serveur.';
-  }
-  btn.disabled = false;
-}
-copyBtn.addEventListener('click', async () => {
+async function getCode() {
+  const num = input.value.replace(/[^0-9]/g, '');
+  if (!num) { show('Apna WhatsApp number likhein.', 'err'); input.focus(); return; }
+  if (num.length < 8 || num.length > 15) { show('Number 8 se 15 digits ka hona chahiye, country code ke saath.', 'err'); input.focus(); return; }
+  setBusy(true); show('Pair code generate ho raha hai...', 'wait');
   try {
-    await navigator.clipboard.writeText(lastCode); copyBtn.textContent = 'Code copié ✓';
-    statusTag.textContent = '⏳ En attente de ta connexion…';
-    hint.textContent = 'Code copié. Colle-le dans WhatsApp → Appareils connectés → Connecter avec un numéro de téléphone. Le site passera en « connecté » quand ce sera fait.';
-  }
-  catch(e) { copyBtn.textContent = 'Copie impossible'; }
-  setTimeout(() => copyBtn.textContent = 'Copier le code', 1800);
-});
-btn.addEventListener('click', getCode);
-input.addEventListener('keydown', e => { if (e.key === 'Enter') getCode(); });
-
-// ───────── INTRO : rose dessinée → nom écrit → entrée (tap = passer) ─────────
-(function(){
-  const splash = document.getElementById('splash');
-  const wrap = document.querySelector('.wrap');
-  document.body.classList.add('intro');
-  wrap.inert = true;
-  let done = false, autoTimer = null;
-
-  function enter(){
-    if (done) return; done = true;
-    clearTimeout(autoTimer);
-    splash.classList.add('leave');
-    document.body.classList.remove('intro');
-    wrap.inert = false;
-    if (window.__afterIntro) setTimeout(window.__afterIntro, 2200);
-    setTimeout(() => splash.remove(), 900);
-  }
-  splash.addEventListener('click', enter);
-  splash.addEventListener('keydown', e => { if (['Enter',' ','Escape'].includes(e.key)) { e.preventDefault(); enter(); } });
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const start = () => {
-    splash.classList.add('go');
-    autoTimer = setTimeout(enter, reduced ? 2500 : 9600);
-    if (!reduced) setTimeout(() => {
-      const sl = document.getElementById('sleigh'), mv = document.getElementById('sleighMove');
-      if (sl && mv && mv.beginElement) { sl.style.visibility = 'visible'; mv.beginElement(); }
-    }, 3300);
-  };
-  // on attend la police (sinon le texte se redessine) — 1,5 s maximum
-  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start);
-})();
-
-// ───────── Installation comme application (PWA) ─────────
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    const query = new URLSearchParams({ number: num });
+    const res = await fetch('/code?' + query.toString(), { headers: { Accept: 'application/json' } });
+    let data;
+    try { data = await res.json(); } catch (_) { throw new Error('Server ne valid JSON response nahi diya.'); }
+    if (!res.ok && !data.code) throw new Error(data.message || data.error || 'Server request fail hui.');
+    if (data.code) {
+      currentCode = String(data.code);
+      const clean = currentCode.replace(/[^A-Za-z0-9]/g, '');
+      const pretty = clean.length === 8 ? clean.slice(0, 4) + '-' + clean.slice(4) : currentCode;
+      codeBox.className = 'codeBox'; codeBox.textContent = pretty;
+      result.classList.add('show'); copyBtn.textContent = '▣  Copy pairing code'; copyBtn.classList.remove('done'); copyBtn.classList.add('show'); steps.classList.add('show');
+    } else {
+      show(messages[data.status] || data.message || data.error || 'Kuch galat hua. Thori der baad dobara try karein.', 'err');
+    }
+  } catch (e) {
+    show(e.message && e.message.includes('Server') ? e.message : 'Server se connect nahi hua. Internet check karke dobara try karein.', 'err');
+  } finally { setBusy(false); }
 }
-let installEvt = null;
-const installBtn = document.getElementById('installBtn') || { classList: { add() {}, remove() {} }, addEventListener() {} };
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); installEvt = e;
-  installBtn.classList.remove('hidden');
-});
-installBtn.addEventListener('click', async () => {
-  if (!installEvt) return;
-  installEvt.prompt();
-  await installEvt.userChoice.catch(() => {});
-  installEvt = null; installBtn.classList.add('hidden');
-});
-window.addEventListener('appinstalled', () => installBtn.classList.add('hidden'));
-
-// ───────── Déco de Noël : neige + guirlande lumineuse ─────────
-(function(){
-  document.querySelectorAll('.snow').forEach(box => {
-    const n = +box.dataset.n || 40;
-    for (let i = 0; i < n; i++) {
-      const f = document.createElement('i'), sz = 2 + Math.random() * 4.5;
-      f.style.cssText = `left:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.4 + Math.random()*.5};` +
-        `animation-duration:${7 + Math.random()*10}s;animation-delay:-${Math.random()*14}s;--dx:${(Math.random()*80-40).toFixed(0)}px`;
-      box.appendChild(f);
-    }
-  });
-  const box = document.getElementById('lights');
-  function lights() {
-    const w = box.clientWidth || window.innerWidth, step = 34, cols = ['#ff4d4d','#ffd45e','#5cc8ff','#7dffa0','#ff8ad8'];
-    const n = Math.ceil(w / step) + 1, ys = [];
-    let d = '', html = '';
-    for (let i = 0; i < n; i++) {
-      const x = i * step, y = 6 + 15 * Math.sin(Math.PI * ((i % 6) + .5) / 6);
-      ys.push([x, y]);
-      html += `<b style="left:${x}px;top:${y}px;--c:${cols[i%5]};--dl:${(i*.23)%1.8}s"></b>`;
-    }
-    ys.forEach(([x, y], i) => { d += (i ? 'L' : 'M') + x + ' ' + (y - 1) + ' '; });
-    box.innerHTML = `<svg viewBox="0 0 ${w} 44" preserveAspectRatio="none"><path d="${d}"/></svg>` + html;
+async function copyCode() {
+  if (!currentCode) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(currentCode);
+    else throw new Error('Clipboard unavailable');
+  } catch (_) {
+    const t = document.createElement('textarea'); t.value = currentCode; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+    const ok = document.execCommand('copy'); t.remove();
+    if (!ok) { copyBtn.textContent = 'Code ko manually select karein'; return; }
   }
-  lights(); window.addEventListener('resize', lights);
-})();
-
-// ───────── Message « Télécharger l'application » (APK) ─────────
-(function(){
-  // ➜ Mets ici le lien de ton APK, par exemple '/mini-pere-noel-md.apk' (fichier à la racine du site).
-  // Tant que c'est vide, le message propose l'installation de l'application (PWA) quand le téléphone le permet.
-  const APK_URL = '';
-
-  const bar = document.getElementById('apkBar'), go = document.getElementById('apkGo'), close = document.getElementById('apkClose');
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  let hiddenUntil = 0; try { hiddenUntil = Number(localStorage.getItem('apkHide') || 0); } catch (_) {}
-  if (!isAndroid || installed || Date.now() < hiddenUntil) return;
-
-  if (APK_URL) { go.href = APK_URL; go.setAttribute('download', ''); go.textContent = 'Télécharger'; }
-  else { go.href = '#'; go.removeAttribute('download'); go.textContent = 'Installer'; go.addEventListener('click', e => { e.preventDefault(); if (typeof installBtn !== 'undefined') installBtn.click(); }); }
-
-  const canShow = () => APK_URL || (typeof installEvt !== 'undefined' && installEvt);
-  const timer = setInterval(() => {
-    if (document.body.classList.contains('intro')) return;       // on attend la fin de l'intro
-    if (!canShow()) return;
-    clearInterval(timer);
-    setTimeout(() => bar.classList.add('show'), 1500);
-  }, 600);
-  setTimeout(() => clearInterval(timer), 60000);
-
-  close.addEventListener('click', () => {
-    bar.classList.remove('show');
-    try { localStorage.setItem('apkHide', String(Date.now() + 3 * 864e5)); } catch (_) {}   // on ne le remontre pas pendant 3 jours
-  });
-  window.addEventListener('appinstalled', () => bar.classList.remove('show'));
-})();
-
-// ───────── Message « Installer / Ajouter à l'écran d'accueil » (après l'intro) ─────────
-(function(){
-  const sheet = document.getElementById('installSheet'), help = document.getElementById('sheetHelp');
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  let closed = false;
-  try { closed = sessionStorage.getItem('installSheetClosed') === '1'; } catch (_) {}
-  const close = () => { sheet.classList.remove('show'); try { sessionStorage.setItem('installSheetClosed', '1'); } catch (_) {} };
-  window.__afterIntro = () => { if (!standalone && !closed) sheet.classList.add('show'); };
-  const steps = (title, list) => { help.innerHTML = '<b>' + title + '</b><br>' + list.map((t, i) => (i + 1) + '. ' + t).join('<br>'); help.classList.add('on'); };
-
-  document.getElementById('sheetX').addEventListener('click', close);
-  document.getElementById('optInstall').addEventListener('click', async () => {
-    if (installEvt) {                                     // Chrome / Android : installation directe
-      installEvt.prompt();
-      const r = await installEvt.userChoice.catch(() => null);
-      installEvt = null;
-      if (r && r.outcome === 'accepted') close();
-      return;
-    }
-    if (ios) steps('Sur iPhone :', ['Touche <b>Partager</b> dans Safari', 'Choisis <b>Sur l’écran d’accueil</b>', 'Touche <b>Ajouter</b>']);
-    else steps('Dans ton navigateur :', ['Ouvre le menu <b>⋮</b>', 'Touche <b>Installer l’application</b>', 'Confirme avec <b>Installer</b>']);
-  });
-  document.getElementById('optShortcut').addEventListener('click', () => {
-    if (ios) steps('Ajouter à l’écran d’accueil :', ['Touche <b>Partager</b> dans Safari', 'Choisis <b>Sur l’écran d’accueil</b>', 'Touche <b>Ajouter</b>']);
-    else steps('Ajouter à l’écran d’accueil :', ['Ouvre le menu <b>⋮</b> du navigateur', 'Touche <b>Ajouter à l’écran d’accueil</b>', 'Choisis <b>Créer un raccourci</b>, puis <b>Ajouter</b>']);
-  });
-  window.addEventListener('appinstalled', close);
-})();
+  copyBtn.textContent = '✓  Code copied'; copyBtn.classList.add('done');
+  setTimeout(() => { copyBtn.textContent = '▣  Copy pairing code'; copyBtn.classList.remove('done'); }, 1800);
+}
+go.addEventListener('click', getCode);
+copyBtn.addEventListener('click', copyCode);
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !go.disabled) getCode(); });
+input.addEventListener('input', () => { input.value = input.value.replace(/[^0-9]/g, ''); });
 </script>
 </body>
 </html>
