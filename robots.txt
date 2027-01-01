@@ -1,0 +1,41 @@
+# robots.txt for RIZO-X-AMAN MD Bot
+# https://rizoxaman-mini-bot.vercel.app
+
+User-agent: *
+Allow: /
+Disallow: /code
+Disallow: /api/
+Disallow: /*?*
+Disallow: /private/
+
+Sitemap: https://rizoxaman-mini-bot.vercel.app/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+Disallow: /code
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /code
+Disallow: /api/
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+Crawl-delay: 1
