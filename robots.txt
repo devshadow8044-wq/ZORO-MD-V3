@@ -1,4 +1,4 @@
-# robots.txt for RIZO-X-AMAN MD Bot
+# robots.txt for MINI DEV PAPINO MD V4
 # https://rizoxaman-mini-bot.vercel.app
 
 User-agent: *
