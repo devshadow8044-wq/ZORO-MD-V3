@@ -1,0 +1,8 @@
+{
+  "name": "mini-dev-papino-md-v4-pair-portal",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
