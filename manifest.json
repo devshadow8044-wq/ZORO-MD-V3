@@ -1,7 +1,7 @@
 {
-  "name": "RIZO-X-AMAN MD Bot",
-  "short_name": "RIZO MD",
-  "description": "Connect your WhatsApp to RIZO-X-AMAN MD Bot instantly with a secure 8-digit pairing code. Fast, free, and mobile-optimized WhatsApp bot pairing portal.",
+  "name": "MINI DEV PAPINO MD V4",
+  "short_name": "MINI DEV V4",
+  "description": "Connect your WhatsApp to MINI DEV PAPINO MD V4 instantly with a secure 8-digit pairing code. Fast, free, and mobile-optimized WhatsApp bot pairing portal.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -63,7 +63,7 @@
     {
       "name": "WhatsApp Channel",
       "short_name": "Channel",
-      "description": "Join the official RIZO-X-AMAN WhatsApp channel",
+      "description": "Join the official MINI DEV PAPINO MD V4 WhatsApp channel",
       "url": "https://whatsapp.com/channel/0029Vb8Hsxs72WU1Dx57eu1q",
       "icons": [
         {
@@ -80,7 +80,7 @@
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "RIZO-X-AMAN MD Bot Pair Portal"
+      "label": "MINI DEV PAPINO MD V4 Pair Portal"
     }
   ],
   "related_applications": [],
