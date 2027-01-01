@@ -1,0 +1,91 @@
+{
+  "name": "RIZO-X-AMAN MD Bot",
+  "short_name": "RIZO MD",
+  "description": "Connect your WhatsApp to RIZO-X-AMAN MD Bot instantly with a secure 8-digit pairing code. Fast, free, and mobile-optimized WhatsApp bot pairing portal.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#050A06",
+  "theme_color": "#22c55e",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity", "social"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://i.postimg.cc/VkX2nF4j/IMG-20261027-WA0024.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Generate Pair Code",
+      "short_name": "Pair Code",
+      "description": "Open the pair portal and generate a new WhatsApp pairing code",
+      "url": "/#pair",
+      "icons": [
+        {
+          "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "WhatsApp Channel",
+      "short_name": "Channel",
+      "description": "Join the official RIZO-X-AMAN WhatsApp channel",
+      "url": "https://whatsapp.com/channel/0029Vb8Hsxs72WU1Dx57eu1q",
+      "icons": [
+        {
+          "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://i.postimg.cc/RhcbKSLB/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "RIZO-X-AMAN MD Bot Pair Portal"
+    }
+  ],
+  "related_applications": [],
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "auto"]
+  }
+}
